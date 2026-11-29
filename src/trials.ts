@@ -72,6 +72,8 @@ An ENDING (the last scene) follows the second-to-last scene as written and lands
 - quiet fact: ends on the smallest true detail that changes how the whole story reads
 - share line: a closing thought someone would send to one particular person in their life (never ask for the share)
 
+3. A PERSON OPENING: a new first line for scene 1, spoken over the ORIGINAL scene 1 picture, that starts on one real person in one exact moment. Use a person the script already names (or, when it names none, the most specific real situation it describes) and the place, year or detail the script gives, so the viewer meets somebody before any idea: "In 1961 a thirty-three-year-old lab worker watched his cell cultures die on schedule." Never invent a person, a quote, a feeling or a detail, never speak as "I" or "we", and never open with a general statement about people, science or health. The line must still fit the original scene 1 picture and lead into scene 2 as written. Give "why" in one short sentence.
+
 Rules that never bend:
 - Only facts that are already in the script, at their true size. No new numbers, studies, names, dates or quotes.
 - No doses, no health promises, no advice, no warnings. The video tells a story.
@@ -220,7 +222,7 @@ export function trialJob(script: VideoScript, caption: string, row: TrialRow): T
 /** What the renderer itself accepts in one scene (video/render.py MAX_SCENE_WORDS); the writers are asked for less. */
 const RENDER_MAX_WORDS = 34;
 
-const TESTS_SYSTEM = `You prepare three tests of a finished 90-second narrated explainer video (hand-drawn animation: a soft-teal cartoon figure, pastel objects, cream paper background), so the owner can learn on real viewers what keeps strangers watching. The script and its pictures are given. You write two things.
+const TESTS_SYSTEM = `You prepare tests of a finished 90-second narrated explainer video (hand-drawn animation: a soft-teal cartoon figure, pastel objects, cream paper background), so the owner can learn on real viewers what keeps strangers watching. The script and its pictures are given. You write three things.
 
 1. A NEW OPENING SHOT (scene 1 is drawn again; every other scene keeps its picture).
 Most viewers leave within three seconds, so the new picture must be the strangest image this story has, already moving in its first second: never a wide calm establishing shot, never a figure standing still, never a slow push-in before anything happens. Write "visual" the way the scenes below are written ("0 to 4 s: ... 4 to 7 s: ... 7 to 10 s: ..."), naming exact objects, colours and motion. Keep the same figure and the same hand-drawn world, but give this opening its own composition (a different framing and camera move from the original scene 1) and one strong accent colour that belongs to the subject (the red of a chilli, the purple of acai), with the cream paper still behind it. No text, numbers or lettering in the picture. Then write "line": what the narrator says over that picture. The subject and the surprise are spoken within the first six words, the first thing named is what the viewer is looking at, and it leads straight into scene 2 as written.
@@ -265,8 +267,17 @@ const testsSchema = {
       },
       required: ['scenes', 'why'],
     },
+    person: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        line: { type: 'string', description: `The new first line, ${MIN_LINE_WORDS} to ${MAX_SCENE_WORDS} words, opening on one real person from the script in one exact moment.` },
+        why: { type: 'string', description: 'One short sentence for the owner: who it opens on and why.' },
+      },
+      required: ['line', 'why'],
+    },
   },
-  required: ['shot', 'short'],
+  required: ['shot', 'short', 'person'],
 };
 
 /**
@@ -281,8 +292,8 @@ export async function writeTests(env: VideoEnv, slug: string, only: 'all' | 'sho
   const already = await listTrials(env.DB, slug);
   const last = script.scenes.length;
   const user = [`Video: ${script.title}`, '', 'The script as rendered (narration | picture):', ...script.scenes.map((s, i) => `${i + 1}. ${s.narration} | ${s.visual}`)].join('\n');
-  type Out = { shot: { visual: string; line: string; why: string }; short: { scenes: { scene: number; narration: string }[]; why: string }};
-  const out = await claudeJson<Out>(env, TESTS_SYSTEM, user, testsSchema, { tier: 'fast', maxTokens: 5000 });
+  type Out = { shot: { visual: string; line: string; why: string }; short: { scenes: { scene: number; narration: string }[]; why: string }; person?: { line: string; why: string } };
+  const out = await claudeJson<Out>(env, TESTS_SYSTEM, user, testsSchema, { tier: 'fast', maxTokens: 6000 });
   const clean = (t: unknown) => String(t ?? '').replace(/\s+/g, ' ').replace(/[–—]/g, ',').trim();
   const line = clean(out.shot?.line);
   const visual = clean(out.shot?.visual);
@@ -293,6 +304,8 @@ export async function writeTests(env: VideoEnv, slug: string, only: 'all' | 'sho
     return { ok: false, message: `the short cut came back unusable (scenes ${numbers.join(',') || 'none'} of ${last}; words ${kept.map((k) => wordsIn(k.narration)).join(',')}; limit ${RENDER_MAX_WORDS}); ask again` };
   }
   type Row = { kind: TrialKind; format: string; line: string; why: string; data: TrialData };
+  const candidate = clean(out.person?.line);
+  const personLine = wordsIn(candidate) >= 8 && wordsIn(candidate) <= MAX_SCENE_WORDS && !/\b(I|we|my|our)\b/.test(candidate) && candidate !== clean(script.scenes[0].narration) ? candidate : '';
   const shot: Row = { kind: 'shot', format: 'new opening shot', line, why: clean(out.shot.why).slice(0, 300), data: { visual } };
   // The owner, 23 Nov 2026: against the reel as it went out, for two weeks: the new opening shot, and a shorter cut in the Google voice.
   const rows: Row[] = only === 'shot'
@@ -301,6 +314,9 @@ export async function writeTests(env: VideoEnv, slug: string, only: 'all' | 'sho
         shot,
         // the owner kept a Google-voice version in the batch, and let it be the shorter one (23 Nov 2026)
         { kind: 'voice', format: `google voice, short cut of ${kept.length} scenes`, line: kept[0].narration, why: `The Google voice on a shorter cut. ${clean(out.short.why)}`.slice(0, 300), data: { scenes: kept } },
+        // the owner, 29 Nov 2026: a fourth version that opens on a real person in one exact moment, over the same picture.
+        // Left out, without failing the batch, when the line comes back unusable.
+        ...(personLine ? [{ kind: 'hook' as TrialKind, format: 'a real person in one moment', line: personLine, why: clean(out.person?.why).slice(0, 300), data: {} }] : []),
       ]
     : [
         shot,
