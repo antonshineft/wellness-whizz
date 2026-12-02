@@ -282,16 +282,29 @@ export async function writeTests(env: VideoEnv, slug: string, only: 'all' | 'sho
   const last = script.scenes.length;
   const user = [`Video: ${script.title}`, '', 'The script as rendered (narration | picture):', ...script.scenes.map((s, i) => `${i + 1}. ${s.narration} | ${s.visual}`)].join('\n');
   type Out = { shot: { visual: string; line: string; why: string }; short: { scenes: { scene: number; narration: string }[]; why: string } };
-  const out = await claudeJson<Out>(env, TESTS_SYSTEM, user, testsSchema, { tier: 'fast', maxTokens: 6000 });
   const clean = (t: unknown) => String(t ?? '').replace(/\s+/g, ' ').replace(/[–—]/g, ',').trim();
-  const line = clean(out.shot?.line);
-  const visual = clean(out.shot?.visual);
-  const kept = (out.short?.scenes ?? []).map((k) => ({ scene: Math.round(Number(k.scene)), narration: clean(k.narration) })).filter((k) => k.scene >= 1 && k.scene <= last).sort((a, b) => a.scene - b.scene);
-  const numbers = kept.map((k) => k.scene);
-  if (wordsIn(line) > MAX_SCENE_WORDS || wordsIn(line) < 8 || visual.length < 80) return { ok: false, message: 'the new opening came back unusable; ask again' };
-  if (kept.length < 4 || kept.length > 7 || new Set(numbers).size !== numbers.length || numbers[0] !== 1 || numbers[numbers.length - 1] !== last || kept.some((k) => wordsIn(k.narration) > RENDER_MAX_WORDS || wordsIn(k.narration) < 6)) {
-    return { ok: false, message: `the short cut came back unusable (scenes ${numbers.join(',') || 'none'} of ${last}; words ${kept.map((k) => wordsIn(k.narration)).join(',')}; limit ${RENDER_MAX_WORDS}); ask again` };
+  // The writer sometimes overruns a word limit. One bad answer must not cost the night's batch (it did on 30 Nov
+  // 2026), so it is asked again, up to three times, and told what was wrong.
+  let out = {} as Out;
+  let line = '';
+  let visual = '';
+  let kept: { scene: number; narration: string }[] = [];
+  let problem = '';
+  for (let attempt = 0; attempt < 3; attempt++) {
+    out = await claudeJson<Out>(env, TESTS_SYSTEM, problem ? `${user}\n\nYour last answer could not be used: ${problem}. Write all of it again, inside every limit.` : user, testsSchema, { tier: 'fast', maxTokens: 6000 });
+    line = clean(out.shot?.line);
+    visual = clean(out.shot?.visual);
+    kept = (out.short?.scenes ?? []).map((k) => ({ scene: Math.round(Number(k.scene)), narration: clean(k.narration) })).filter((k) => k.scene >= 1 && k.scene <= last).sort((x, y) => x.scene - y.scene);
+    const numbers = kept.map((k) => k.scene);
+    problem = '';
+    if (wordsIn(line) > RENDER_MAX_WORDS || wordsIn(line) < 8) problem = `the new opening line has ${wordsIn(line)} words; it must have 8 to ${MAX_SCENE_WORDS}`;
+    else if (visual.length < 80) problem = 'the new opening picture is described too briefly';
+    else if (kept.length < 4 || kept.length > 7 || new Set(numbers).size !== numbers.length || numbers[0] !== 1 || numbers[numbers.length - 1] !== last || kept.some((k) => wordsIn(k.narration) > RENDER_MAX_WORDS || wordsIn(k.narration) < 6)) {
+      problem = `the short cut is unusable (scenes ${numbers.join(',') || 'none'} of ${last}; words ${kept.map((k) => wordsIn(k.narration)).join(',')}; limit ${RENDER_MAX_WORDS})`;
+    }
+    if (!problem) break;
   }
+  if (problem) return { ok: false, message: `${problem}; ask again` };
   type Row = { kind: TrialKind; format: string; line: string; why: string; data: TrialData };
 
   const shot: Row = { kind: 'shot', format: 'new opening shot on a real person', line, why: clean(out.shot.why).slice(0, 300), data: { visual } };
@@ -492,15 +505,26 @@ type TrialAutoEnv = VideoEnv & { TRIALS_AUTO?: string; TRIALS_SKIP?: string; TRI
  */
 export async function nextTrialBatch(env: TrialAutoEnv): Promise<{ slug: string | null; reason: string; jobs: { n: number; job: ReturnType<typeof trialJob> }[] }> {
   if (env.TRIALS_AUTO !== 'true') return { slug: null, reason: 'TRIALS_AUTO is not "true"', jobs: [] };
-  const yesterday = madridDay(new Date(Date.now() - 24 * 3600_000));
-  const published = (await recentPublished(env as ZernioEnv, 20)).filter((p) => p.video && p.at && madridDay(new Date(p.at)) === yesterday);
+  // Yesterday's reel first. When it cannot be used (it is on the skip list), or the job ran late or failed on an
+  // earlier day, fall back to the newest reel of the last four days that has no batch yet, so a night is not lost.
+  const skip = (env.TRIALS_SKIP ?? '').split(',').map((s) => s.trim());
+  const recent = (await recentPublished(env as ZernioEnv, 40)).filter((p) => p.video && p.at);
+  const today = madridDay(new Date());
   let slug = '';
-  for (const p of published) {
-    const row = await env.DB.prepare('SELECT slug FROM videos WHERE publish_id = ?').bind(`zernio:${p.id}`).first<{ slug: string }>();
-    if (row) { slug = row.slug; break; }
+  let skipped = '';
+  for (let back = 1; back <= 4 && !slug; back++) {
+    const day = madridDay(new Date(Date.now() - back * 24 * 3600_000));
+    if (day === today) continue;
+    for (const p of recent.filter((x) => madridDay(new Date(x.at as string)) === day)) {
+      const row = await env.DB.prepare('SELECT slug FROM videos WHERE publish_id = ?').bind(`zernio:${p.id}`).first<{ slug: string }>();
+      if (!row) continue;
+      if (skip.includes(row.slug)) { skipped = skipped || row.slug; continue; }
+      const had = await listTrials(env.DB, row.slug);
+      // yesterday's reel is taken even with trials waiting (they still need rendering); older ones only when untouched
+      if (back === 1 || !had.length) { slug = row.slug; break; }
+    }
   }
-  if (!slug) return { slug: null, reason: `no video of ours was published on ${yesterday}`, jobs: [] };
-  if ((env.TRIALS_SKIP ?? '').split(',').map((s) => s.trim()).includes(slug)) return { slug, reason: 'this video is on the skip list (its raw clips are not clean)', jobs: [] };
+  if (!slug) return { slug: skipped || null, reason: skipped ? 'this video is on the skip list (its raw clips are not clean) and no earlier reel is waiting for a batch' : 'no video of ours from the last four days is waiting for a batch', jobs: [] };
   const existing = await listTrials(env.DB, slug);
   if (!existing.length) {
     // TRIALS_MODE "shot": the original beside a new opening shot. "tests": new opening shot, Google voice, short cut. Anything else: two openings and one ending.
