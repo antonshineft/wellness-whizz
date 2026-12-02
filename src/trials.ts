@@ -520,8 +520,8 @@ export async function nextTrialBatch(env: TrialAutoEnv): Promise<{ slug: string 
       if (!row) continue;
       if (skip.includes(row.slug)) { skipped = skipped || row.slug; continue; }
       const had = await listTrials(env.DB, row.slug);
-      // yesterday's reel is taken even with trials waiting (they still need rendering); older ones only when untouched
-      if (back === 1 || !had.length) { slug = row.slug; break; }
+      // yesterday's reel is always taken; an older one when it has no batch yet, or a batch written but never rendered
+      if (back === 1 || !had.length || had.some((r) => r.status === 'written')) { slug = row.slug; break; }
     }
   }
   if (!slug) return { slug: skipped || null, reason: skipped ? 'this video is on the skip list (its raw clips are not clean) and no earlier reel is waiting for a batch' : 'no video of ours from the last four days is waiting for a batch', jobs: [] };
