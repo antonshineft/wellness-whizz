@@ -69,9 +69,9 @@
     // with ?brands=preview) or "false".
     "BRAND_PAGES": "true",
     "TRIALS_AUTO": "true",
-    // "shot": the reel as it went out beside a new opening shot and a shorter cut in the Google voice, at 21:00 (the
-    // owner, 23 Nov, for two weeks: until about 7 Dec, then the next idea). "tests": new opening shot, Google voice and short cut. "lines": two opening
-    // lines and one ending.
+    // "shot": the reel as it went out beside a new opening shot on a real person, at 21:00 (the Google-voice short cut
+    // left the batch on 2 Dec). "tests": new opening shot, Google voice and short cut. "lines": two opening lines and
+    // one ending.
     "TRIALS_MODE": "shot",
     "TRIALS_SKIP": "glycine-three-am-clock,saffron-price-tag",
     "VIDEO_APPROVAL": "true",

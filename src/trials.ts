@@ -299,7 +299,8 @@ export async function writeTests(env: VideoEnv, slug: string, only: 'all' | 'sho
     problem = '';
     if (wordsIn(line) > RENDER_MAX_WORDS || wordsIn(line) < 8) problem = `the new opening line has ${wordsIn(line)} words; it must have 8 to ${MAX_SCENE_WORDS}`;
     else if (visual.length < 80) problem = 'the new opening picture is described too briefly';
-    else if (kept.length < 4 || kept.length > 7 || new Set(numbers).size !== numbers.length || numbers[0] !== 1 || numbers[numbers.length - 1] !== last || kept.some((k) => wordsIn(k.narration) > RENDER_MAX_WORDS || wordsIn(k.narration) < 6)) {
+    // the short cut is checked only when a batch uses it; in "shot" mode a bad cut must not cost the batch
+    else if (only === 'all' && (kept.length < 4 || kept.length > 7 || new Set(numbers).size !== numbers.length || numbers[0] !== 1 || numbers[numbers.length - 1] !== last || kept.some((k) => wordsIn(k.narration) > RENDER_MAX_WORDS || wordsIn(k.narration) < 6))) {
       problem = `the short cut is unusable (scenes ${numbers.join(',') || 'none'} of ${last}; words ${kept.map((k) => wordsIn(k.narration)).join(',')}; limit ${RENDER_MAX_WORDS})`;
     }
     if (!problem) break;
@@ -308,13 +309,12 @@ export async function writeTests(env: VideoEnv, slug: string, only: 'all' | 'sho
   type Row = { kind: TrialKind; format: string; line: string; why: string; data: TrialData };
 
   const shot: Row = { kind: 'shot', format: 'new opening shot on a real person', line, why: clean(out.shot.why).slice(0, 300), data: { visual } };
-  // The owner, 23 Nov 2026: against the reel as it went out, for two weeks: the new opening shot, and a shorter cut in the Google voice.
+  // The owner, 2 Dec 2026: the reel as it went out beside the new opening shot, and nothing else. The shorter cut in
+  // the Google voice ran from 23 Nov and lost to the original on every night (half its viewers swiped away), so it left the batch.
   const rows: Row[] = only === 'shot'
     ? [
         { kind: 'control', format: 'original', line: script.scenes[0].narration, why: 'The reel as it went out, for comparison at the same hour.', data: {} },
         shot,
-        // the owner kept a Google-voice version in the batch, and let it be the shorter one (23 Nov 2026)
-        { kind: 'voice', format: `google voice, short cut of ${kept.length} scenes`, line: kept[0].narration, why: `The Google voice on a shorter cut. ${clean(out.short.why)}`.slice(0, 300), data: { scenes: kept } },
       ]
     : [
         shot,
