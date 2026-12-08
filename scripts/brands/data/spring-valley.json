@@ -1,0 +1,49 @@
+{
+  "name": "Spring Valley",
+  "founded": null,
+  "founder": null,
+  "headquarters": "Bentonville, Arkansas",
+  "owner": "Walmart Inc.",
+  "history": "Spring Valley is the private-label vitamin and supplement brand of Walmart, which is based in Bentonville, Arkansas. Walmart does not make the products itself: its supplier rules cover outside private brand manufacturers, and a 2023 recall named an Indian contract manufacturer for one liquid product. In February 2015 the New York Attorney General named six Spring Valley herbal supplements in a DNA testing investigation of store brands, which led to consumer lawsuits that were settled in 2017. In 2016 Walmart agreed with the Iowa Attorney General to drop a laboratory verification statement from its labels. In 2018 Walmart said the range included 26 organic vitamins and 52 non-GMO items, and in 2025 it said it had updated the packaging.",
+  "positives": [
+    {
+      "text": "ConsumerLab's public brand page lists three Spring Valley products approved through its voluntary Quality Certification Program; of three more it chose to test itself, two were approved and one was not (page viewed December 2026).",
+      "source": "https://www.consumerlab.com/spring-valley/",
+      "source_name": "ConsumerLab"
+    },
+    {
+      "text": "Walmart states that private brand dietary supplement suppliers must send it full third-party cGMP audit reports for every manufacturing facility, carried out within the previous 12 months and renewed each year, and that their products get an ingredient review.",
+      "source": "https://corporate.walmart.com/content/dam/corporate/documents/suppliers/requirements/compliance-areas/health-wellness-product-safety-requirements.pdf",
+      "source_name": "Walmart"
+    },
+    {
+      "text": "Walmart stated in May 2018 that it offered 26 organic Spring Valley vitamins and 52 non-GMO items.",
+      "source": "https://corporate.walmart.com/news/2018/05/01/five-reasons-to-revisit-walmarts-vitamin-aisle",
+      "source_name": "Walmart"
+    }
+  ],
+  "negatives": [
+    {
+      "text": "In February 2015 the New York Attorney General asked Walmart to stop selling six Spring Valley herbal supplements after DNA barcode tests matched the label in only 4% of 90 tests on 18 bottles. The testing method was disputed (see next point).",
+      "source": "https://ag.ny.gov/press-release/2015/ag-schneiderman-asks-major-retailers-halt-sales-certain-herbal-supplements-dna",
+      "source_name": "New York Attorney General"
+    },
+    {
+      "text": "Class actions against Walmart and other retailers over the 2015 New York findings alleged the herbal supplements lacked the labelled ingredients; they were settled in July 2017, with no terms reported. Botanical industry experts questioned the accuracy of the tests, noting DNA can be degraded and lost when extracts are processed.",
+      "source": "https://supplysidesj.com/litigation/walmart-target-settle-herbal-supplements-class-action-litigation",
+      "source_name": "SupplySide Supplement Journal"
+    },
+    {
+      "text": "In September 2016 Walmart agreed with the Iowa Attorney General to remove the statement \"Verified by an independent, certified laboratory\" from about 60 Spring Valley supplements and to offer refunds; the lab had only confirmed the primary ingredients. Walmart denied any wrongdoing.",
+      "source": "https://www.supplysidesj.com/supplement-regulations/walmart-reaches-agreement-with-iowa-ag-over-dietary-supplement-verification-statement",
+      "source_name": "SupplySide Supplement Journal"
+    },
+    {
+      "text": "FDA records list a voluntary Class II recall, started in December 2023 by manufacturer BioMylz Pvt. Ltd., of 24,324 units of Spring Valley Biotin & Collagen Liquid because of potential mold contamination.",
+      "source": "https://api.fda.gov/food/enforcement.json?search=product_description:%22Spring+Valley+Biotin%22&limit=5",
+      "source_name": "FDA recall record"
+    }
+  ],
+  "reviewed": "2026-12-08",
+  "in_strip": false
+}

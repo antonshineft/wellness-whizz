@@ -1,0 +1,49 @@
+{
+  "name": "Sports Research",
+  "aliases": ["Sports Research Corporation", "Sports Research Corp"],
+  "founded": 1980,
+  "founder": "Jeff Pedersen",
+  "headquarters": "San Pedro, California",
+  "owner": "family-owned (Pedersen family)",
+  "history": "Sports Research is a supplement and fitness brand based in San Pedro, California. Its founder, Jeff Pedersen, a former University of Southern California baseball player, developed a workout product called Sweet Sweat in the late 1970s for members of his athletic club and put it on the market in 1980. The company later added dietary supplements such as collagen peptides, MCT oil, coconut oil and fish oil. It describes itself as family-owned, and a 2024 trade-press report said Pedersen's son Mike was chief operating officer and that his five siblings also worked there. In 2024 the company carried out a rebrand with a campaign called The Sport of Life.",
+  "positives": [
+    {
+      "text": "An IFOS batch report from SGS Nutrasource for Omega-3 Fish Oil Triple Strength (lot UC260228, expiry April 2029) shows the batch met every programme limit for potency, PCBs, dioxins, oxidation and heavy metals, with lead at 0.0076 ppm against a 0.05 ppm limit.",
+      "source": "https://andi.nutrasource.ca/files/Sports%20Research%20UC260228%20Report.pdf",
+      "source_name": "SGS Nutrasource (IFOS)"
+    },
+    {
+      "text": "The Paleo Foundation, a third-party certifier, lists Sports Research Corporation products including collagen peptides, MCT oil and krill oil softgels among its certified products (page viewed December 2026).",
+      "source": "https://paleofoundation.com/brands/sports-research",
+      "source_name": "Paleo Foundation"
+    },
+    {
+      "text": "The company states that its supplements are made in GMP compliant facilities, tested again by an independent third-party lab, and that buyers can look up the certificate of analysis for their lot.",
+      "source": "https://paleofoundation.com/brands/sports-research",
+      "source_name": "Paleo Foundation"
+    },
+    {
+      "text": "Still family-owned and operated in 2024, 44 years after it was founded, with the founder's son as chief operating officer.",
+      "source": "https://www.nutraingredients.com/Article/2024/04/05/nutracast-sports-research-celebrates-44-years-with-rebrand",
+      "source_name": "NutraIngredients"
+    }
+  ],
+  "negatives": [
+    {
+      "text": "A class action filed in January 2020 (Hinkle v. Sports Research, San Diego) alleged that labels on its Premium MCT Oil and Turmeric Curcumin C3 Complex made false health claims. The company denied the allegations and settled, with final court approval in 2021.",
+      "source": "https://srsettlement.com",
+      "source_name": "Settlement website"
+    },
+    {
+      "text": "In November 2024 CalSafe Research Center served a California Proposition 65 notice alleging lead in Sports Research Keto + Raspberry Lemonade Ketones without a warning. The company denied the allegations and settled in May 2025, paying $21,000 and agreeing to warnings.",
+      "source": "https://oag.ca.gov/prop65/60-Day-Notice-2024-04820",
+      "source_name": "California Attorney General"
+    },
+    {
+      "text": "A proposed class action filed in October 2023 (Lozano v. Sports Research Corporation) alleged that its raspberry lemonade Keto+ supplement was falsely labelled as naturally flavoured because it contains synthetic malic acid; the allegations were not proven and no outcome was found.",
+      "source": "https://www.classaction.org/news/sports-research-raspberry-lemonade-keto+-dietary-supplement-falsely-advertised-as-naturally-flavored-class-action-alleges",
+      "source_name": "ClassAction.org"
+    }
+  ],
+  "reviewed": "2026-12-08"
+}

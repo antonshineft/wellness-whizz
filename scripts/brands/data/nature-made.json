@@ -1,0 +1,48 @@
+{
+  "name": "Nature Made",
+  "founded": 1971,
+  "founder": "Barry Pressman and Henry Burdick",
+  "headquarters": "West Hills, California",
+  "owner": "Pharmavite LLC, a subsidiary of Otsuka Pharmaceutical Co., Ltd. (Japan)",
+  "history": "Nature Made says it was founded in 1971 by Barry Pressman and Henry Burdick. The brand belongs to Pharmavite LLC, a California supplement manufacturer that describes itself as a subsidiary of Japan's Otsuka Pharmaceutical. Otsuka's own company history lists an equity investment in Pharmavite in 1988 and the launch of Nature Made in Japan in 1993. The brand states that in 2002 it became the first dietary supplement verified by the United States Pharmacopeia (USP) and that its gummies followed in 2016. Pharmavite opened a plant in Opelika, Alabama, in 2013, and in April 2023 broke ground on a 225,000 square foot factory in New Albany, Ohio, which it called its fourth production facility.",
+  "positives": [
+    {
+      "text": "The company states that in 2002 Nature Made became the first dietary supplement brand verified by the United States Pharmacopeia (USP), and in 2016 the first with USP-verified gummies.",
+      "source": "https://www.naturemade.com/pages/our-history",
+      "source_name": "Nature Made"
+    },
+    {
+      "text": "ConsumerLab's public brand page lists 12 Nature Made products tested: 11 approved for quality and 1 not approved (page viewed December 2026).",
+      "source": "https://www.consumerlab.com/nature-made/",
+      "source_name": "ConsumerLab"
+    },
+    {
+      "text": "In April 2023 Pharmavite said it was investing more than $200 million in a new 225,000 square foot manufacturing plant in New Albany, Ohio, expected to create 225 jobs.",
+      "source": "https://www.pharmavite.com/news/2023/04/pharmavite-llc-makers-of-nature-made-vitamins-breaks-ground-on-new-production-facility-in-new-albany-ohio-to-support-continued-business-growth/",
+      "source_name": "Pharmavite"
+    }
+  ],
+  "negatives": [
+    {
+      "text": "FDA records list 14 voluntary Class II recalls by Pharmavite started in June 2016, covering Nature Made gummies and Super B-Complex for possible Salmonella or Staphylococcus aureus contamination, and vitamin D3 tablets that might exceed yeast and mould limits.",
+      "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Pharmavite%22&limit=30",
+      "source_name": "FDA recall record"
+    },
+    {
+      "text": "In June 2016 Pharmavite said the recall was needed because tests for Salmonella and Staphylococcus aureus had not been completed properly on the affected batch lots.",
+      "source": "https://www.cbsnews.com/news/nature-made-vitamins-recall-salmonella-staph-contamination",
+      "source_name": "CBS News"
+    },
+    {
+      "text": "In September 2013 Pharmavite voluntarily recalled all lots of Nature Made Full Strength Mini multivitamin softgels after quality tests showed vitamins B1 and B12 losing potency faster than expected.",
+      "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Pharmavite%22&limit=30",
+      "source_name": "FDA recall record"
+    },
+    {
+      "text": "Pharmavite agreed to pay more than $1.9 million to settle a class action filed in May 2011 (Barrera v. Pharmavite) alleging that Nature Made TripleFlex joint supplements did not deliver the benefits on the label; the company denied the allegations.",
+      "source": "https://topclassactions.com/lawsuit-settlements/lawsuit-news/pharmavite-settles-naturemade-tripleflex-supplement-class-action-1-9m",
+      "source_name": "Top Class Actions"
+    }
+  ],
+  "reviewed": "2026-12-08"
+}

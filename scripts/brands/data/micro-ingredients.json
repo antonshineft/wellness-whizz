@@ -1,0 +1,51 @@
+{
+  "name": "Micro Ingredients",
+  "aliases": [
+    "MicroIngredients"
+  ],
+  "founded": null,
+  "founder": null,
+  "headquarters": "Montclair, California",
+  "owner": "DPL Trading, Inc., a California corporation",
+  "history": "Micro Ingredients is a supplement and superfood brand based in Montclair, California. California Attorney General records and a federal court complaint name the seller as DPL Trading, Inc., a California corporation doing business as Micro Ingredients, and a 2025 notice also names Bayland Health Products LLC under the same trade name. The company says it offers more than 200 raw foods and ingredients, sells through its own website, Amazon, Walmart and TikTok Shop, and also supplies raw materials wholesale. It states that most of its products are manufactured in the U.S. with global ingredients. In June 2026 a NielsenIQ executive named it among the leading supplement brands on TikTok Shop.",
+  "positives": [
+    {
+      "text": "ConsumerLab's public brand page lists 4 Micro Ingredients products tested: 3 approved for quality and 1 not approved (page viewed December 2026).",
+      "source": "https://www.consumerlab.com/microingredients/",
+      "source_name": "ConsumerLab"
+    },
+    {
+      "text": "The company states that its products are third-party lab tested for heavy metals and micro-organisms; the lab is not named and no certification seal is cited.",
+      "source": "https://www.microingredients.com/pages/faqs",
+      "source_name": "Micro Ingredients"
+    },
+    {
+      "text": "In June 2026 a NielsenIQ vice president told NutraIngredients that Micro Ingredients ranked among the leading supplement brands on TikTok Shop.",
+      "source": "https://www.nutraingredients.com/Article/2026/06/23/tiktok-shops-largest-health-beauty-category-supplements/",
+      "source_name": "NutraIngredients"
+    },
+    {
+      "text": "The company states that it sponsors Vitamin Angels, a nonprofit that provides nutrition support to pregnant women, infants and young children.",
+      "source": "https://www.microingredients.com/pages/our-company",
+      "source_name": "Micro Ingredients"
+    }
+  ],
+  "negatives": [
+    {
+      "text": "A September 2025 California Proposition 65 notice by Environmental Research Center alleged lead and PFOA exposure without warnings from four Micro Ingredients powders (wheat grass, ginkgo, ginger and pea protein); a civil complaint followed in Alameda County Superior Court in December 2025. The allegations are not proven.",
+      "source": "https://oag.ca.gov/prop65/60-Day-Notice-2025-03616",
+      "source_name": "California Attorney General"
+    },
+    {
+      "text": "A May 2022 Proposition 65 notice alleged lead in Micro Ingredients Organic Kelp Powder. DPL Trading settled in March 2023 for $8,750, agreeing to reformulate or add a warning.",
+      "source": "https://oag.ca.gov/prop65/60-Day-Notice-2022-01059",
+      "source_name": "California Attorney General"
+    },
+    {
+      "text": "A proposed class action filed in September 2025 (Willis-Albrigo v. DPL Trading, Central District of California) alleged that Micro Ingredients Pure Peanut Butter Powder does not provide as much protein as advertised; Truth in Advertising listed the case as pending in December 2026.",
+      "source": "https://truthinadvertising.org/class-action/microingredients-pure-peanut-butter-powder/",
+      "source_name": "Truth in Advertising"
+    }
+  ],
+  "reviewed": "2026-12-08"
+}

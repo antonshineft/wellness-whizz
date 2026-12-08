@@ -777,5 +777,213 @@ export const BRAND_PROFILES: BrandProfile[] = [
     ],
     "logo": "force-factor.svg",
     "reviewed": "2026-11-10"
+  },
+  {
+    "slug": "nature-made",
+    "name": "Nature Made",
+    "founded": 1971,
+    "founder": "Barry Pressman and Henry Burdick",
+    "headquarters": "West Hills, California",
+    "owner": "Pharmavite LLC, a subsidiary of Otsuka Pharmaceutical Co., Ltd. (Japan)",
+    "history": "Nature Made says it was founded in 1971 by Barry Pressman and Henry Burdick. The brand belongs to Pharmavite LLC, a California supplement manufacturer that describes itself as a subsidiary of Japan's Otsuka Pharmaceutical. Otsuka's own company history lists an equity investment in Pharmavite in 1988 and the launch of Nature Made in Japan in 1993. The brand states that in 2002 it became the first dietary supplement verified by the United States Pharmacopeia (USP) and that its gummies followed in 2016. Pharmavite opened a plant in Opelika, Alabama, in 2013, and in April 2023 broke ground on a 225,000 square foot factory in New Albany, Ohio, which it called its fourth production facility.",
+    "positives": [
+      {
+        "text": "The company states that in 2002 Nature Made became the first dietary supplement brand verified by the United States Pharmacopeia (USP), and in 2016 the first with USP-verified gummies.",
+        "source": "https://www.naturemade.com/pages/our-history",
+        "sourceName": "Nature Made"
+      },
+      {
+        "text": "ConsumerLab's public brand page lists 12 Nature Made products tested: 11 approved for quality and 1 not approved (page viewed December 2026).",
+        "source": "https://www.consumerlab.com/nature-made/",
+        "sourceName": "ConsumerLab"
+      },
+      {
+        "text": "In April 2023 Pharmavite said it was investing more than $200 million in a new 225,000 square foot manufacturing plant in New Albany, Ohio, expected to create 225 jobs.",
+        "source": "https://www.pharmavite.com/news/2023/04/pharmavite-llc-makers-of-nature-made-vitamins-breaks-ground-on-new-production-facility-in-new-albany-ohio-to-support-continued-business-growth/",
+        "sourceName": "Pharmavite"
+      }
+    ],
+    "negatives": [
+      {
+        "text": "FDA records list 14 voluntary Class II recalls by Pharmavite started in June 2016, covering Nature Made gummies and Super B-Complex for possible Salmonella or Staphylococcus aureus contamination, and vitamin D3 tablets that might exceed yeast and mould limits.",
+        "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Pharmavite%22&limit=30",
+        "sourceName": "FDA recall record"
+      },
+      {
+        "text": "In June 2016 Pharmavite said the recall was needed because tests for Salmonella and Staphylococcus aureus had not been completed properly on the affected batch lots.",
+        "source": "https://www.cbsnews.com/news/nature-made-vitamins-recall-salmonella-staph-contamination",
+        "sourceName": "CBS News"
+      },
+      {
+        "text": "In September 2013 Pharmavite voluntarily recalled all lots of Nature Made Full Strength Mini multivitamin softgels after quality tests showed vitamins B1 and B12 losing potency faster than expected.",
+        "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Pharmavite%22&limit=30",
+        "sourceName": "FDA recall record"
+      },
+      {
+        "text": "Pharmavite agreed to pay more than $1.9 million to settle a class action filed in May 2011 (Barrera v. Pharmavite) alleging that Nature Made TripleFlex joint supplements did not deliver the benefits on the label; the company denied the allegations.",
+        "source": "https://topclassactions.com/lawsuit-settlements/lawsuit-news/pharmavite-settles-naturemade-tripleflex-supplement-class-action-1-9m",
+        "sourceName": "Top Class Actions"
+      }
+    ],
+    "logo": null,
+    "reviewed": "2026-12-08"
+  },
+  {
+    "slug": "sports-research",
+    "name": "Sports Research",
+    "aliases": [
+      "Sports Research Corporation",
+      "Sports Research Corp"
+    ],
+    "founded": 1980,
+    "founder": "Jeff Pedersen",
+    "headquarters": "San Pedro, California",
+    "owner": "family-owned (Pedersen family)",
+    "history": "Sports Research is a supplement and fitness brand based in San Pedro, California. Its founder, Jeff Pedersen, a former University of Southern California baseball player, developed a workout product called Sweet Sweat in the late 1970s for members of his athletic club and put it on the market in 1980. The company later added dietary supplements such as collagen peptides, MCT oil, coconut oil and fish oil. It describes itself as family-owned, and a 2024 trade-press report said Pedersen's son Mike was chief operating officer and that his five siblings also worked there. In 2024 the company carried out a rebrand with a campaign called The Sport of Life.",
+    "positives": [
+      {
+        "text": "An IFOS batch report from SGS Nutrasource for Omega-3 Fish Oil Triple Strength (lot UC260228, expiry April 2029) shows the batch met every programme limit for potency, PCBs, dioxins, oxidation and heavy metals, with lead at 0.0076 ppm against a 0.05 ppm limit.",
+        "source": "https://andi.nutrasource.ca/files/Sports%20Research%20UC260228%20Report.pdf",
+        "sourceName": "SGS Nutrasource (IFOS)"
+      },
+      {
+        "text": "The Paleo Foundation, a third-party certifier, lists Sports Research Corporation products including collagen peptides, MCT oil and krill oil softgels among its certified products (page viewed December 2026).",
+        "source": "https://paleofoundation.com/brands/sports-research",
+        "sourceName": "Paleo Foundation"
+      },
+      {
+        "text": "The company states that its supplements are made in GMP compliant facilities, tested again by an independent third-party lab, and that buyers can look up the certificate of analysis for their lot.",
+        "source": "https://paleofoundation.com/brands/sports-research",
+        "sourceName": "Paleo Foundation"
+      },
+      {
+        "text": "Still family-owned and operated in 2024, 44 years after it was founded, with the founder's son as chief operating officer.",
+        "source": "https://www.nutraingredients.com/Article/2024/04/05/nutracast-sports-research-celebrates-44-years-with-rebrand",
+        "sourceName": "NutraIngredients"
+      }
+    ],
+    "negatives": [
+      {
+        "text": "A class action filed in January 2020 (Hinkle v. Sports Research, San Diego) alleged that labels on its Premium MCT Oil and Turmeric Curcumin C3 Complex made false health claims. The company denied the allegations and settled, with final court approval in 2021.",
+        "source": "https://srsettlement.com",
+        "sourceName": "Settlement website"
+      },
+      {
+        "text": "In November 2024 CalSafe Research Center served a California Proposition 65 notice alleging lead in Sports Research Keto + Raspberry Lemonade Ketones without a warning. The company denied the allegations and settled in May 2025, paying $21,000 and agreeing to warnings.",
+        "source": "https://oag.ca.gov/prop65/60-Day-Notice-2024-04820",
+        "sourceName": "California Attorney General"
+      },
+      {
+        "text": "A proposed class action filed in October 2023 (Lozano v. Sports Research Corporation) alleged that its raspberry lemonade Keto+ supplement was falsely labelled as naturally flavoured because it contains synthetic malic acid; the allegations were not proven and no outcome was found.",
+        "source": "https://www.classaction.org/news/sports-research-raspberry-lemonade-keto+-dietary-supplement-falsely-advertised-as-naturally-flavored-class-action-alleges",
+        "sourceName": "ClassAction.org"
+      }
+    ],
+    "logo": null,
+    "reviewed": "2026-12-08"
+  },
+  {
+    "slug": "micro-ingredients",
+    "name": "Micro Ingredients",
+    "aliases": [
+      "MicroIngredients"
+    ],
+    "founded": null,
+    "founder": null,
+    "headquarters": "Montclair, California",
+    "owner": "DPL Trading, Inc., a California corporation",
+    "history": "Micro Ingredients is a supplement and superfood brand based in Montclair, California. California Attorney General records and a federal court complaint name the seller as DPL Trading, Inc., a California corporation doing business as Micro Ingredients, and a 2025 notice also names Bayland Health Products LLC under the same trade name. The company says it offers more than 200 raw foods and ingredients, sells through its own website, Amazon, Walmart and TikTok Shop, and also supplies raw materials wholesale. It states that most of its products are manufactured in the U.S. with global ingredients. In June 2026 a NielsenIQ executive named it among the leading supplement brands on TikTok Shop.",
+    "positives": [
+      {
+        "text": "ConsumerLab's public brand page lists 4 Micro Ingredients products tested: 3 approved for quality and 1 not approved (page viewed December 2026).",
+        "source": "https://www.consumerlab.com/microingredients/",
+        "sourceName": "ConsumerLab"
+      },
+      {
+        "text": "The company states that its products are third-party lab tested for heavy metals and micro-organisms; the lab is not named and no certification seal is cited.",
+        "source": "https://www.microingredients.com/pages/faqs",
+        "sourceName": "Micro Ingredients"
+      },
+      {
+        "text": "In June 2026 a NielsenIQ vice president told NutraIngredients that Micro Ingredients ranked among the leading supplement brands on TikTok Shop.",
+        "source": "https://www.nutraingredients.com/Article/2026/06/23/tiktok-shops-largest-health-beauty-category-supplements/",
+        "sourceName": "NutraIngredients"
+      },
+      {
+        "text": "The company states that it sponsors Vitamin Angels, a nonprofit that provides nutrition support to pregnant women, infants and young children.",
+        "source": "https://www.microingredients.com/pages/our-company",
+        "sourceName": "Micro Ingredients"
+      }
+    ],
+    "negatives": [
+      {
+        "text": "A September 2025 California Proposition 65 notice by Environmental Research Center alleged lead and PFOA exposure without warnings from four Micro Ingredients powders (wheat grass, ginkgo, ginger and pea protein); a civil complaint followed in Alameda County Superior Court in December 2025. The allegations are not proven.",
+        "source": "https://oag.ca.gov/prop65/60-Day-Notice-2025-03616",
+        "sourceName": "California Attorney General"
+      },
+      {
+        "text": "A May 2022 Proposition 65 notice alleged lead in Micro Ingredients Organic Kelp Powder. DPL Trading settled in March 2023 for $8,750, agreeing to reformulate or add a warning.",
+        "source": "https://oag.ca.gov/prop65/60-Day-Notice-2022-01059",
+        "sourceName": "California Attorney General"
+      },
+      {
+        "text": "A proposed class action filed in September 2025 (Willis-Albrigo v. DPL Trading, Central District of California) alleged that Micro Ingredients Pure Peanut Butter Powder does not provide as much protein as advertised; Truth in Advertising listed the case as pending in December 2026.",
+        "source": "https://truthinadvertising.org/class-action/microingredients-pure-peanut-butter-powder/",
+        "sourceName": "Truth in Advertising"
+      }
+    ],
+    "logo": null,
+    "reviewed": "2026-12-08"
+  },
+  {
+    "slug": "spring-valley",
+    "name": "Spring Valley",
+    "founded": null,
+    "founder": null,
+    "headquarters": "Bentonville, Arkansas",
+    "owner": "Walmart Inc.",
+    "history": "Spring Valley is the private-label vitamin and supplement brand of Walmart, which is based in Bentonville, Arkansas. Walmart does not make the products itself: its supplier rules cover outside private brand manufacturers, and a 2023 recall named an Indian contract manufacturer for one liquid product. In February 2015 the New York Attorney General named six Spring Valley herbal supplements in a DNA testing investigation of store brands, which led to consumer lawsuits that were settled in 2017. In 2016 Walmart agreed with the Iowa Attorney General to drop a laboratory verification statement from its labels. In 2018 Walmart said the range included 26 organic vitamins and 52 non-GMO items, and in 2025 it said it had updated the packaging.",
+    "positives": [
+      {
+        "text": "ConsumerLab's public brand page lists three Spring Valley products approved through its voluntary Quality Certification Program; of three more it chose to test itself, two were approved and one was not (page viewed December 2026).",
+        "source": "https://www.consumerlab.com/spring-valley/",
+        "sourceName": "ConsumerLab"
+      },
+      {
+        "text": "Walmart states that private brand dietary supplement suppliers must send it full third-party cGMP audit reports for every manufacturing facility, carried out within the previous 12 months and renewed each year, and that their products get an ingredient review.",
+        "source": "https://corporate.walmart.com/content/dam/corporate/documents/suppliers/requirements/compliance-areas/health-wellness-product-safety-requirements.pdf",
+        "sourceName": "Walmart"
+      },
+      {
+        "text": "Walmart stated in May 2018 that it offered 26 organic Spring Valley vitamins and 52 non-GMO items.",
+        "source": "https://corporate.walmart.com/news/2018/05/01/five-reasons-to-revisit-walmarts-vitamin-aisle",
+        "sourceName": "Walmart"
+      }
+    ],
+    "negatives": [
+      {
+        "text": "In February 2015 the New York Attorney General asked Walmart to stop selling six Spring Valley herbal supplements after DNA barcode tests matched the label in only 4% of 90 tests on 18 bottles. The testing method was disputed (see next point).",
+        "source": "https://ag.ny.gov/press-release/2015/ag-schneiderman-asks-major-retailers-halt-sales-certain-herbal-supplements-dna",
+        "sourceName": "New York Attorney General"
+      },
+      {
+        "text": "Class actions against Walmart and other retailers over the 2015 New York findings alleged the herbal supplements lacked the labelled ingredients; they were settled in July 2017, with no terms reported. Botanical industry experts questioned the accuracy of the tests, noting DNA can be degraded and lost when extracts are processed.",
+        "source": "https://supplysidesj.com/litigation/walmart-target-settle-herbal-supplements-class-action-litigation",
+        "sourceName": "SupplySide Supplement Journal"
+      },
+      {
+        "text": "In September 2016 Walmart agreed with the Iowa Attorney General to remove the statement \"Verified by an independent, certified laboratory\" from about 60 Spring Valley supplements and to offer refunds; the lab had only confirmed the primary ingredients. Walmart denied any wrongdoing.",
+        "source": "https://www.supplysidesj.com/supplement-regulations/walmart-reaches-agreement-with-iowa-ag-over-dietary-supplement-verification-statement",
+        "sourceName": "SupplySide Supplement Journal"
+      },
+      {
+        "text": "FDA records list a voluntary Class II recall, started in December 2023 by manufacturer BioMylz Pvt. Ltd., of 24,324 units of Spring Valley Biotin & Collagen Liquid because of potential mold contamination.",
+        "source": "https://api.fda.gov/food/enforcement.json?search=product_description:%22Spring+Valley+Biotin%22&limit=5",
+        "sourceName": "FDA recall record"
+      }
+    ],
+    "logo": null,
+    "inStrip": false,
+    "reviewed": "2026-12-08"
   }
 ];
