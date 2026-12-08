@@ -3,7 +3,7 @@ import type { BlogPost } from '../types';
 const post: BlogPost = {
   slug: 'tart-cherry-dosage',
   title: 'Tart Cherry Dosage for Sleep and Recovery: Juice, Concentrate or Capsules',
-  seoTitle: 'Tart Cherry Dosage: Sleep and Recovery',
+  seoTitle: 'Tart Cherry Dosage: Juice, Capsules or Extract',
   description:
     'How much tart cherry to take: 240 ml juice or 30 ml concentrate twice a day for 1 to 2 weeks in sleep and recovery studies. Timing, sugar, capsules, cautions.',
   excerpt:

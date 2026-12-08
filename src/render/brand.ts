@@ -246,7 +246,7 @@ export function renderBrandPage(env: LinkEnv, d: BrandPageData): string {
   const titles = [`${b.name} Review: Is It a Good Brand? Record & Recalls`, `${b.name} Review: Is It a Good Brand?`, `Is ${b.name} a Good Brand?`];
   return page({
     title: titles.find((t) => t.length <= 43) ?? titles[titles.length - 1],
-    description: `Is ${b.name} a good brand? Who owns it, what independent sources confirm, recalls and lawsuits to know about${d.picks.length ? `, and how its ${d.picks.length} ${d.picks.length === 1 ? 'product compares' : 'products compare'} with reference doses` : ''}.`.slice(0, 160),
+    description: `${b.headquarters ? `${b.name} is based in ${b.headquarters}${b.founded ? ` (founded ${b.founded})` : ''}. Is it a good brand?` : `Is ${b.name} a good brand?`} Independent test results, recalls and lawsuits, each with its source.`.slice(0, 160),
     pageId: WF_PAGE_IDS.supplement,
     bodyClass: 'body-2',
     head: `\n  <link rel="canonical" href="${escapeHtml(d.origin)}/brand/${escapeHtml(b.slug)}">\n  <script type="application/ld+json">${safe(ld)}</script>\n  <script type="application/ld+json">${safe(faqLd)}</script>`,
