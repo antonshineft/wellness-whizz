@@ -34,6 +34,8 @@ export interface BrandProfile {
   negatives: BrandPoint[];
   /** Path of the logo under /images/brands/, or null: the name is set in type instead. */
   logo: string | null;
+  /** false for a brand none of our picks carry: it has a page but stays out of the "Brands behind our picks" strip. */
+  inStrip?: boolean;
   /** ISO date the profile was last checked against its sources. */
   reviewed: string;
 }
