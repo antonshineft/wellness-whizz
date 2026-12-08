@@ -3,9 +3,9 @@ import type { BlogPost } from '../types';
 const post: BlogPost = {
   slug: 'best-supplements-for-bloating',
   title: 'Best Supplements for Bloating: What the Evidence Supports, What It Does Not, and When to See a Doctor',
-  seoTitle: 'Best Supplements for Bloating: What Actually Helps',
+  seoTitle: 'Supplements for Bloating: What Helps, Ranked by Evidence',
   description:
-    'Supplements for bloating ranked by evidence: peppermint oil, probiotics, enzymes, ginger, magnesium and fibre, what lacks support, and when to see a doctor.',
+    'Which supplements help bloating? Peppermint oil for cramping, psyllium or magnesium for constipation, lactase or Beano-type enzymes for food triggers. Doses and what to skip.',
   excerpt:
     'Bloating has several causes, and the right supplement depends on which one you have. Here is how peppermint oil, probiotics, enzymes, ginger, magnesium and fibre compare, and which popular products have little evidence.',
   date: '2026-10-04',
@@ -15,6 +15,8 @@ const post: BlogPost = {
   heroSupplement: 'probiotics-823e4',
   shop: ['probiotics-823e4', 'ginger-da075', 'magnesium-32aa0', 'fiber-supplements-10200'],
   html: `
+<p><strong>The short answer:</strong> the supplement that helps bloating depends on what comes with it. Enteric-coated peppermint oil has the best evidence for bloating with cramping. Psyllium, or magnesium citrate at night, suits bloating with constipation. Lactase or alpha-galactosidase taken with the meal helps when dairy or beans are the trigger, ginger suits fullness after meals, and probiotics have a modest, strain-specific effect. Laxative "flat tummy" teas, apple cider vinegar and "debloat" blends have little or no evidence.</p>
+
 <p>Bloating is a sensation of fullness and pressure in the abdomen, often with visible swelling that builds through the day. Gas is only part of the story: slowed transit, constipation, a gut unusually sensitive to normal stretch (visceral hypersensitivity), food intolerance and hormonal shifts across the menstrual cycle or perimenopause can all produce the same feeling.</p>
 
 <p>That is why the question "what are the best supplements for bloating" has no single answer. A product that helps gas after a plate of beans does nothing for constipation, and a laxative mineral makes matters worse for a bowel that already moves too fast. The first job is to work out the likely cause. The supplement comes second, and sometimes it is not the right tool at all. This guide ranks the supplements for bloating and gas by evidence, names the popular products with little support, and sets out a plan for testing one at a time.</p>
@@ -136,6 +138,10 @@ const post: BlogPost = {
 <ww-quiz></ww-quiz>
 `,
   faq: [
+    {
+      q: 'Do laxatives help with bloating?',
+      a: 'Only when constipation is behind it. Osmotic magnesium, as citrate or oxide, softens stool and clears the backlog that holds gas, so it helps bloating with infrequent or hard stools; without constipation it does nothing useful and can cause loose stools. Senna, the stimulant laxative in most "detox" and "flat tummy" teas, produces a bowel movement and a briefly flatter abdomen, not relief from bloating, and regular use causes cramping and dependence.',
+    },
     {
       q: 'What are the best supplements for bloating?',
       a: 'It depends on the cause. Enteric-coated peppermint oil has the best evidence for IBS-type bloating with cramping. Psyllium or magnesium citrate suit bloating with constipation, lactase or alpha-galactosidase help when a specific food is the trigger, ginger helps fullness after meals, and probiotics have moderate, strain-specific evidence. No single product works for everyone, and the first step is to rule out the causes a supplement cannot fix.',
