@@ -825,7 +825,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
         "sourceName": "Top Class Actions"
       }
     ],
-    "logo": null,
+    "logo": "nature-made.png",
     "reviewed": "2026-12-08"
   },
   {
@@ -932,7 +932,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
         "sourceName": "Truth in Advertising"
       }
     ],
-    "logo": null,
+    "logo": "micro-ingredients.png",
     "reviewed": "2026-12-08"
   },
   {
