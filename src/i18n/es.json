@@ -1010,5 +1010,7 @@
   "Not yet classified": "Aún sin clasificar",
   "Class III: not likely to cause health problems": "Clase III: no es probable que cause problemas de salud",
   "Class II: may cause temporary or reversible health problems": "Clase II: puede causar problemas de salud temporales o reversibles",
-  "Class I: a reasonable chance of serious harm": "Clase I: probabilidad razonable de daño grave"
+  "Class I: a reasonable chance of serious harm": "Clase I: probabilidad razonable de daño grave",
+  "Read from the FDA's public enforcement reports on {x}; we check again every week. If you own a recalled lot, stop using it and follow the company's or the FDA's instructions.": "Datos leídos de los informes públicos de la FDA el {x}; los revisamos cada semana. Si tienes un lote retirado, deja de usarlo y sigue las instrucciones de la empresa o de la FDA.",
+  "Nestlé Health Science (Nestlé S.A., Switzerland)": "Nestlé Health Science (Nestlé S.A., Suiza)"
 }
