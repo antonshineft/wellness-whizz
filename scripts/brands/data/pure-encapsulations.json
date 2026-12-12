@@ -1,0 +1,42 @@
+{
+  "name": "Pure Encapsulations",
+  "aliases": [
+    "Pure Encapsulations, LLC",
+    "Pure Encapsulations, Inc."
+  ],
+  "founded": null,
+  "founder": null,
+  "headquarters": "Sudbury, Massachusetts",
+  "owner": "Nestlé Health Science, part of Nestlé S.A. (Switzerland)",
+  "history": "Pure Encapsulations is a supplement brand based in Sudbury, Massachusetts, sold for most of its history through healthcare practitioners. Trade publication NutraIngredients describes it as founded in the early 1990s, with origins at a watermill in Willington, Connecticut. NutraIngredients reports that the Canadian firm Atrium Innovations acquired the company in 2004 for over $37 million. In December 2017 Nestlé announced an agreement to buy Atrium from a group of investors led by Permira Funds for USD 2.3 billion in cash, with Atrium becoming part of Nestlé Health Science. In March 2024 the brand went on sale at The Vitamin Shoppe and Super Supplements stores, described as its first move into in-store retail.",
+  "positives": [
+    {
+      "text": "ConsumerLab's public brand page lists 24 Pure Encapsulations products selected for testing: 21 approved for quality and 3 not approved (page viewed December 2026).",
+      "source": "https://www.consumerlab.com/pure-encapsulations/",
+      "source_name": "ConsumerLab"
+    },
+    {
+      "text": "The company states that its facilities are NSF-GMP registered in the U.S., that each batch is tested, and that accredited, cGMP-certified laboratories also test its products.",
+      "source": "https://pureforyou.com/pages/about-us",
+      "source_name": "Pure Encapsulations"
+    }
+  ],
+  "negatives": [
+    {
+      "text": "FDA records list 2 voluntary Class III recalls by Pure Encapsulations, Inc. started in November 2017, covering all in-date lots of Systemic Enzyme Complex and AI Enzymes capsules because the products contained undeclared sulfites. Both recalls were terminated in December 2017.",
+      "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Pure+Encapsulations%22&limit=50",
+      "source_name": "FDA recall record"
+    },
+    {
+      "text": "A California Proposition 65 notice filed in October 2015 by The Chemical Toxin Working Group alleged lead in the company's standardized guggul extract. It was resolved in January 2017 by a pre-litigation settlement with total payments of $55,000, requiring warnings and reformulation.",
+      "source": "https://oag.ca.gov/prop65/60-Day-Notice-2015-00994",
+      "source_name": "California Attorney General"
+    },
+    {
+      "text": "In July 2026 Consumer Protection Group, LLC filed a California Proposition 65 60-day notice against Nestle Health Science US Holdings, Inc. alleging lead in Pure Encapsulations G.I. Fortify powder without a warning. No complaint or settlement was listed when the record was viewed in December 2026.",
+      "source": "https://oag.ca.gov/prop65/60-Day-Notice-2026-03550",
+      "source_name": "California Attorney General"
+    }
+  ],
+  "reviewed": "2026-12-12"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Garden of Life",
+  "aliases": [
+    "Garden of Life, LLC",
+    "Garden of Life, Inc."
+  ],
+  "founded": 2000,
+  "founder": "Jordan S. Rubin",
+  "headquarters": "Palm Beach Gardens, Florida",
+  "owner": "Nestlé Health Science (Nestlé S.A., Switzerland)",
+  "history": "Garden of Life was founded in 2000 in West Palm Beach, Florida, by Jordan Rubin, whom the US Federal Trade Commission described in 2006 as its founder and owner. In September 2009 the Canadian company Atrium Innovations announced it was buying Garden of Life for an initial US$35 million. The company, by then headquartered in Palm Beach Gardens, Florida, said in July 2015 that it had become a Certified B Corporation. In December 2017 Nestlé announced an agreement to acquire Atrium Innovations from investors led by Permira Funds for US$2.3 billion in cash, calling Garden of Life Atrium's largest brand and saying Atrium would become part of Nestlé Health Science. Nestlé Health Science now lists Garden of Life among its consumer care brands.",
+  "positives": [
+    {
+      "text": "NSF's Certified for Sport directory lists Garden of Life Sport products, including grass-fed whey, plant-based performance protein, pre-workout and creatine products (listing viewed December 2026).",
+      "source": "https://www.nsfsport.com/certified-products/search-results.php?search=Garden+of+Life",
+      "source_name": "NSF Certified for Sport"
+    },
+    {
+      "text": "ConsumerLab's public brand page lists 14 Garden of Life products tested: 13 approved for quality and 1 not approved (page viewed December 2026).",
+      "source": "https://www.consumerlab.com/garden-of-life/",
+      "source_name": "ConsumerLab"
+    },
+    {
+      "text": "In July 2015 the company announced that it had become a Certified B Corporation, and said its products carry Certified USDA Organic and Non-GMO Project Verified seals.",
+      "source": "https://prnewswire.com/news-releases/garden-of-life-joins-the-worlds-best-companies-with-b-corp-certification-300115328.html",
+      "source_name": "Garden of Life (PR Newswire)"
+    }
+  ],
+  "negatives": [
+    {
+      "text": "FDA records list 4 voluntary Class I recalls by Garden of Life started in January 2016, covering Raw Meal Organic Shake and Meal Replacement powders in four flavours (422,923 bottles/units in total) because the products were possibly contaminated with Salmonella.",
+      "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Garden+of+Life%22&limit=50",
+      "source_name": "FDA recall record"
+    },
+    {
+      "text": "The CDC linked the Raw Meal products to a 2016 outbreak of Salmonella Virchow: 33 people in 23 states were infected, six were hospitalised and no deaths were reported. FDA sampling found the outbreak strain in organic moringa leaf powder used in the products.",
+      "source": "https://archive.cdc.gov/www_cdc_gov/salmonella/virchow-02-16/index.html",
+      "source_name": "CDC"
+    },
+    {
+      "text": "FDA records also list a voluntary Class I recall in September 2017 of Baby Organic Liquid probiotic (8,475 units) because the thickness of the liquid might pose a choking hazard to newborns, and 3 voluntary Class II recalls started in October 2023 of FYI Ultra, RM-10 and RM-10 Ultra for undeclared soy.",
+      "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Garden+of+Life%22&limit=50",
+      "source_name": "FDA recall record"
+    },
+    {
+      "text": "In March 2006 Garden of Life and founder Jordan Rubin agreed to pay $225,000 in consumer redress to settle Federal Trade Commission charges alleging unsubstantiated health claims and false claims of clinical proof for Primal Defense, RM-10, Living Multi and FYI. The FTC noted the settlement was not an admission of a law violation.",
+      "source": "https://www.ftc.gov/opa/2006/03/gardenoflife.htm",
+      "source_name": "Federal Trade Commission"
+    }
+  ],
+  "reviewed": "2026-12-12"
+}

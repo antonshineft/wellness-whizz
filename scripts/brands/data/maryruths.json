@@ -1,0 +1,38 @@
+{
+  "name": "MaryRuth's",
+  "aliases": [
+    "MaryRuth Organics",
+    "Mary Ruth's",
+    "MaryRuth's Organics"
+  ],
+  "founded": 2014,
+  "founder": "MaryRuth Ghiyam, with her mother Colleen",
+  "headquarters": "Los Angeles, California",
+  "owner": "Privately held; founder MaryRuth Ghiyam and her family bought back most of an outside investor's stake in 2024",
+  "history": "MaryRuth's, also sold as MaryRuth Organics, was founded in 2014 by nutrition consultant MaryRuth Ghiyam with her mother, Colleen. Ghiyam says her first products were a raspberry-flavoured liquid morning multivitamin and a liquid night-time multimineral. The Los Angeles-based company took an investment from the private equity firm Butterfly in August 2021. In 2023 Reuters reported the company was exploring a sale. In August 2024 trade press reported that Butterfly had sold most of its stake back to Ghiyam and her family.",
+  "positives": [
+    {
+      "text": "The company states that it became a Certified B Corporation in summer 2023 with an overall B Impact score of 81.6.",
+      "source": "https://www.maryruthorganics.com/blogs/press-and-news/maryruths-b-corp-certified",
+      "source_name": "MaryRuth's"
+    },
+    {
+      "text": "The company states it has been a Clean Label Project-certified brand since 2024 and that more than 250 of its products have been tested and screened for over 200 contaminants, including heavy metals, pesticides and plasticisers, with random annual retesting.",
+      "source": "https://www.maryruthorganics.com/blogs/press-and-news/maryruths-clean-label-project-certified",
+      "source_name": "MaryRuth's"
+    }
+  ],
+  "negatives": [
+    {
+      "text": "FDA records list one recall by Mary Ruth Organics: a voluntary Class I recall started in October 2021 of two lots (25,673 units) of MaryRuth's Organic Infants Liquid Probiotic, distributed nationwide, after internal testing found Pseudomonas aeruginosa in the product. The recall was terminated in February 2022.",
+      "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Mary+Ruth%22&limit=50",
+      "source_name": "FDA recall record"
+    },
+    {
+      "text": "In its October 2021 recall announcement the company said the infant probiotic had been sold through Target, Amazon and its own website, and that it had received one report of temporary diarrhoea in an older infant, which it did not believe was related to the microorganism.",
+      "source": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/out-abundance-caution-maryruths-announces-voluntary-recall-two-lots-its-liquid-probiotic-infants",
+      "source_name": "FDA (company announcement)"
+    }
+  ],
+  "reviewed": "2026-12-12"
+}

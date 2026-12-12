@@ -985,5 +985,344 @@ export const BRAND_PROFILES: BrandProfile[] = [
     "logo": null,
     "inStrip": false,
     "reviewed": "2026-12-08"
+  },
+  {
+    "slug": "natures-bounty",
+    "name": "Nature's Bounty",
+    "aliases": [
+      "Natures Bounty",
+      "The Nature's Bounty Co.",
+      "The Bountiful Company"
+    ],
+    "founded": 1971,
+    "founder": null,
+    "headquarters": null,
+    "owner": "Nestlé Health Science (Nestlé)",
+    "history": "Nature's Bounty, Inc. was incorporated in New York in 1971. A published company history says it began as a subsidiary of Arco Pharmaceuticals, a company founded by Arthur Rudolph in 1960. The company changed its name to NBTY, Inc. in 1995. A merger completed on 1 October 2010 put all of NBTY's equity under a holding company, and the private equity firm Carlyle says it invested in the business that year. In July 2017 Carlyle announced it was selling majority control of the company, by then called The Nature's Bounty Co. and headquartered in Ronkonkoma, New York, to KKR. In August 2021 Nestlé Health Science completed its purchase of The Bountiful Company's core brands, including Nature's Bounty, under a US$5.75 billion agreement announced that April. The brand's website now calls it a Nestlé Health Science brand.",
+    "positives": [
+      {
+        "text": "ConsumerLab's public brand page lists 7 Nature's Bounty products tested, 4 of them approved for quality through its voluntary certification programme (page viewed December 2026).",
+        "source": "https://www.consumerlab.com/natures-bounty/",
+        "sourceName": "ConsumerLab"
+      },
+      {
+        "text": "Nestlé Health Science states that the facilities making Nature's Bounty products have been successfully audited by the United States Pharmacopeia (USP). This is a facility audit, not the USP Verified mark on individual products.",
+        "source": "https://nestlehealthscience.com/brands/natures-bounty",
+        "sourceName": "Nestlé Health Science"
+      },
+      {
+        "text": "In a September 2016 agreement with the New York Attorney General, NBTY committed to DNA barcoding of herbal ingredients, starting with at least 12 species within 12 months, and to raising its yearly on-site audits of major herbal suppliers from 12 to 24. The Attorney General recorded that it found no evidence NBTY had deviated from the testing procedures required by FDA good manufacturing practice rules.",
+        "source": "https://ag.ny.gov/sites/default/files/nbty_agreement.pdf",
+        "sourceName": "New York Attorney General"
+      }
+    ],
+    "negatives": [
+      {
+        "text": "In October 2005 the FTC announced that NBTY, Inc. (formerly Nature's Bounty, Inc.) would pay a $2 million civil penalty over alleged violations of a 1995 FTC order. The FTC alleged the company lacked reliable scientific evidence for claims made for two products, Royal Tongan Limu and the Body Success PM Diet Program.",
+        "source": "https://www.ftc.gov/node/41840",
+        "sourceName": "Federal Trade Commission"
+      },
+      {
+        "text": "The 1995 order settled FTC charges that Nature's Bounty, Inc. and its subsidiaries Puritan's Pride and Vitamin World made deceptive weight-loss, body-building, disease-treatment or other health claims for 26 supplements. The order required the companies to pay $250,000; the FTC noted that a consent agreement is not an admission of a law violation.",
+        "source": "https://www.ftc.gov/node/39099",
+        "sourceName": "Federal Trade Commission"
+      },
+      {
+        "text": "A New York Attorney General investigation begun in 2015 used DNA barcoding on store-brand herbal supplements, including lots NBTY made for Walgreens and Walmart, and reported that it did not detect DNA of the labelled plants in most of the tested products. NBTY's position was that DNA testing of finished herbal supplements is not yet reliable; the matter ended in a September 2016 agreement.",
+        "source": "https://ag.ny.gov/sites/default/files/nbty_agreement.pdf",
+        "sourceName": "New York Attorney General"
+      },
+      {
+        "text": "California Proposition 65 records show a December 2020 notice alleging lead in a Sundown valerian root product sold by The Nature's Bounty Co., settled out of court in October 2021 for $200,500. Notices in July 2021 and May 2023 alleging lead (and, in 2023, arsenic) in a ginger root supplement were settled in August 2023 by NHS U.S., LLC for $75,000.",
+        "source": "https://oag.ca.gov/prop65/60-Day-Notice-2020-03360",
+        "sourceName": "California Attorney General (Proposition 65)"
+      }
+    ],
+    "logo": "natures-bounty.svg",
+    "reviewed": "2026-12-12"
+  },
+  {
+    "slug": "garden-of-life",
+    "name": "Garden of Life",
+    "aliases": [
+      "Garden of Life, LLC",
+      "Garden of Life, Inc."
+    ],
+    "founded": 2000,
+    "founder": "Jordan S. Rubin",
+    "headquarters": "Palm Beach Gardens, Florida",
+    "owner": "Nestlé Health Science (Nestlé S.A., Switzerland)",
+    "history": "Garden of Life was founded in 2000 in West Palm Beach, Florida, by Jordan Rubin, whom the US Federal Trade Commission described in 2006 as its founder and owner. In September 2009 the Canadian company Atrium Innovations announced it was buying Garden of Life for an initial US$35 million. The company, by then headquartered in Palm Beach Gardens, Florida, said in July 2015 that it had become a Certified B Corporation. In December 2017 Nestlé announced an agreement to acquire Atrium Innovations from investors led by Permira Funds for US$2.3 billion in cash, calling Garden of Life Atrium's largest brand and saying Atrium would become part of Nestlé Health Science. Nestlé Health Science now lists Garden of Life among its consumer care brands.",
+    "positives": [
+      {
+        "text": "NSF's Certified for Sport directory lists Garden of Life Sport products, including grass-fed whey, plant-based performance protein, pre-workout and creatine products (listing viewed December 2026).",
+        "source": "https://www.nsfsport.com/certified-products/search-results.php?search=Garden+of+Life",
+        "sourceName": "NSF Certified for Sport"
+      },
+      {
+        "text": "ConsumerLab's public brand page lists 14 Garden of Life products tested: 13 approved for quality and 1 not approved (page viewed December 2026).",
+        "source": "https://www.consumerlab.com/garden-of-life/",
+        "sourceName": "ConsumerLab"
+      },
+      {
+        "text": "In July 2015 the company announced that it had become a Certified B Corporation, and said its products carry Certified USDA Organic and Non-GMO Project Verified seals.",
+        "source": "https://prnewswire.com/news-releases/garden-of-life-joins-the-worlds-best-companies-with-b-corp-certification-300115328.html",
+        "sourceName": "Garden of Life (PR Newswire)"
+      }
+    ],
+    "negatives": [
+      {
+        "text": "FDA records list 4 voluntary Class I recalls by Garden of Life started in January 2016, covering Raw Meal Organic Shake and Meal Replacement powders in four flavours (422,923 bottles/units in total) because the products were possibly contaminated with Salmonella.",
+        "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Garden+of+Life%22&limit=50",
+        "sourceName": "FDA recall record"
+      },
+      {
+        "text": "The CDC linked the Raw Meal products to a 2016 outbreak of Salmonella Virchow: 33 people in 23 states were infected, six were hospitalised and no deaths were reported. FDA sampling found the outbreak strain in organic moringa leaf powder used in the products.",
+        "source": "https://archive.cdc.gov/www_cdc_gov/salmonella/virchow-02-16/index.html",
+        "sourceName": "CDC"
+      },
+      {
+        "text": "FDA records also list a voluntary Class I recall in September 2017 of Baby Organic Liquid probiotic (8,475 units) because the thickness of the liquid might pose a choking hazard to newborns, and 3 voluntary Class II recalls started in October 2023 of FYI Ultra, RM-10 and RM-10 Ultra for undeclared soy.",
+        "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Garden+of+Life%22&limit=50",
+        "sourceName": "FDA recall record"
+      },
+      {
+        "text": "In March 2006 Garden of Life and founder Jordan Rubin agreed to pay $225,000 in consumer redress to settle Federal Trade Commission charges alleging unsubstantiated health claims and false claims of clinical proof for Primal Defense, RM-10, Living Multi and FYI. The FTC noted the settlement was not an admission of a law violation.",
+        "source": "https://www.ftc.gov/opa/2006/03/gardenoflife.htm",
+        "sourceName": "Federal Trade Commission"
+      }
+    ],
+    "logo": null,
+    "reviewed": "2026-12-12"
+  },
+  {
+    "slug": "pure-encapsulations",
+    "name": "Pure Encapsulations",
+    "aliases": [
+      "Pure Encapsulations, LLC",
+      "Pure Encapsulations, Inc."
+    ],
+    "founded": null,
+    "founder": null,
+    "headquarters": "Sudbury, Massachusetts",
+    "owner": "Nestlé Health Science, part of Nestlé S.A. (Switzerland)",
+    "history": "Pure Encapsulations is a supplement brand based in Sudbury, Massachusetts, sold for most of its history through healthcare practitioners. Trade publication NutraIngredients describes it as founded in the early 1990s, with origins at a watermill in Willington, Connecticut. NutraIngredients reports that the Canadian firm Atrium Innovations acquired the company in 2004 for over $37 million. In December 2017 Nestlé announced an agreement to buy Atrium from a group of investors led by Permira Funds for USD 2.3 billion in cash, with Atrium becoming part of Nestlé Health Science. In March 2024 the brand went on sale at The Vitamin Shoppe and Super Supplements stores, described as its first move into in-store retail.",
+    "positives": [
+      {
+        "text": "ConsumerLab's public brand page lists 24 Pure Encapsulations products selected for testing: 21 approved for quality and 3 not approved (page viewed December 2026).",
+        "source": "https://www.consumerlab.com/pure-encapsulations/",
+        "sourceName": "ConsumerLab"
+      },
+      {
+        "text": "The company states that its facilities are NSF-GMP registered in the U.S., that each batch is tested, and that accredited, cGMP-certified laboratories also test its products.",
+        "source": "https://pureforyou.com/pages/about-us",
+        "sourceName": "Pure Encapsulations"
+      }
+    ],
+    "negatives": [
+      {
+        "text": "FDA records list 2 voluntary Class III recalls by Pure Encapsulations, Inc. started in November 2017, covering all in-date lots of Systemic Enzyme Complex and AI Enzymes capsules because the products contained undeclared sulfites. Both recalls were terminated in December 2017.",
+        "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Pure+Encapsulations%22&limit=50",
+        "sourceName": "FDA recall record"
+      },
+      {
+        "text": "A California Proposition 65 notice filed in October 2015 by The Chemical Toxin Working Group alleged lead in the company's standardized guggul extract. It was resolved in January 2017 by a pre-litigation settlement with total payments of $55,000, requiring warnings and reformulation.",
+        "source": "https://oag.ca.gov/prop65/60-Day-Notice-2015-00994",
+        "sourceName": "California Attorney General"
+      },
+      {
+        "text": "In July 2026 Consumer Protection Group, LLC filed a California Proposition 65 60-day notice against Nestle Health Science US Holdings, Inc. alleging lead in Pure Encapsulations G.I. Fortify powder without a warning. No complaint or settlement was listed when the record was viewed in December 2026.",
+        "source": "https://oag.ca.gov/prop65/60-Day-Notice-2026-03550",
+        "sourceName": "California Attorney General"
+      }
+    ],
+    "logo": "pure-encapsulations.svg",
+    "reviewed": "2026-12-12"
+  },
+  {
+    "slug": "nordic-naturals",
+    "name": "Nordic Naturals",
+    "aliases": [
+      "Nordic Naturals, Inc."
+    ],
+    "founded": 1995,
+    "founder": "Joar Opheim",
+    "headquarters": "Watsonville, California",
+    "owner": null,
+    "history": "Nordic Naturals was founded in 1995 by Joar Opheim, who grew up in Arctic Norway and came to California to complete an MBA. The company is based in Watsonville, California, where its headquarters building received LEED Gold certification. In an April 2012 press release Opheim said the company had no plans to sell and would remain privately owned. In November 2012 the company announced Marine Stewardship Council Chain of Custody certification for its processing plant in Bodo, Norway, and said it offered more than 150 products in more than 35 countries. A 2014 trade report described Nordic Pharma, in Tromso, Norway, as the company's GMP-certified facility. In 2014 an NSF official said it was the first fish oil brand certified under NSF's Certified for Sport programme.",
+    "positives": [
+      {
+        "text": "NSF's Certified for Sport directory lists Nordic Naturals products, including Ultimate Omega-D3 Sport, Ultimate Omega 2X Sport and Nordic CoQ10 Ubiquinol Sport (listing viewed December 2026).",
+        "source": "https://www.nsfsport.com/certified-products/search-results.php?brand=Nordic+Naturals",
+        "sourceName": "NSF Certified for Sport"
+      },
+      {
+        "text": "In August 2014 an NSF International official said Nordic Naturals was the first fish oil brand worldwide to be certified under NSF's Certified for Sport programme, which tests for banned substances and checks label contents.",
+        "source": "https://www.newhope.com/vitamins-and-supplements/first-omega-3-liquid-certified-for-sport",
+        "sourceName": "New Hope Network"
+      },
+      {
+        "text": "In November 2012 Nordic Naturals announced that its processing plant in Bodo, Norway, had received Marine Stewardship Council Chain of Custody certification, a traceability programme.",
+        "source": "https://www.prnewswire.com/news-releases/marine-stewardship-council-certifies-nordic-naturals-processing-plant-179133461.html",
+        "sourceName": "Nordic Naturals press release (PR Newswire)"
+      }
+    ],
+    "negatives": [
+      {
+        "text": "FDA records list a voluntary Class II recall started by Nordic Naturals, Inc. in February 2024 of 5,564 bottles of Baby's Vitamin D3 liquid (lot 234909) for elevated levels of vitamin D3. The recall was terminated in June 2024.",
+        "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Nordic+Naturals%22&limit=50",
+        "sourceName": "FDA recall record"
+      },
+      {
+        "text": "FDA records list a voluntary Class III recall started by Nordic Naturals, Inc. in May 2025 of 1,164 bottles of Zero Sugar Kids Multivitamin gummies because the product was mislabeled. The recall was terminated in March 2026.",
+        "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Nordic+Naturals%22&limit=50",
+        "sourceName": "FDA recall record"
+      },
+      {
+        "text": "In June 2025 a federal judge in the Northern District of California mostly denied Nordic Naturals' motion to dismiss a proposed class action alleging that its fish oil supplements are deceptively labelled as supporting heart health. False advertising, express warranty and misrepresentation claims were allowed to proceed, and some other claims were dismissed.",
+        "source": "https://news.bloomberglaw.com/litigation/nordic-naturals-must-face-most-heart-health-fish-oil-claims",
+        "sourceName": "Bloomberg Law"
+      },
+      {
+        "text": "A proposed class action filed in June 2022 (Gabrielian v. Nordic Naturals, Inc.) alleged that Ultimate Omega 2X contains 2,150 mg of omega-3s per serving rather than the 2,560 mg implied by the \"2X\" claim. The source reports no ruling or settlement.",
+        "source": "https://www.classaction.org/news/ultimate-omega-2x-fish-oil-contains-less-omega-3s-than-advertised-class-action-alleges",
+        "sourceName": "ClassAction.org"
+      }
+    ],
+    "logo": null,
+    "reviewed": "2026-12-12"
+  },
+  {
+    "slug": "qunol",
+    "name": "Qunol",
+    "aliases": [
+      "Quten Research Institute",
+      "Qunol Minerals"
+    ],
+    "founded": 2006,
+    "founder": null,
+    "headquarters": "Pine Brook, New Jersey",
+    "owner": "Opella, a consumer healthcare company owned by CD&R, Sanofi and Bpifrance",
+    "history": "Sanofi's 2023 announcement says Qunol was founded in 2006, and names CoQ10 and turmeric as its main products. The brand is marketed by Quten Research Institute, LLC, which FDA records place at 10 Bloomfield Avenue in Pine Brook, New Jersey. Sanofi agreed to buy Qunol in July 2023 and completed the acquisition on 29 September 2023, placing it in its consumer healthcare business. On 30 April 2025 Sanofi closed the sale of a 50.0% controlling stake in that business, Opella, to the investment firm CD&R, keeping 48.2% itself, with Bpifrance holding 1.8%. A July 2026 press release issued from Pine Brook describes Qunol as an Opella brand.",
+    "positives": [
+      {
+        "text": "A July 2026 Qunol press release describes Qunol as an Opella brand and states that Opella is B Corp certified globally.",
+        "source": "https://www.webull.com/news/15233064698520576",
+        "sourceName": "Qunol press release"
+      },
+      {
+        "text": "Qunol states on its website that it manufactures its supplements in c-GMP compliant facilities.",
+        "source": "https://www.qunol.com/pages/about-us",
+        "sourceName": "Qunol"
+      }
+    ],
+    "negatives": [
+      {
+        "text": "FDA records list one recall by Quten Research Institute: a voluntary Class II recall started in December 2025 of Qunol Extra Strength Turmeric 1000 mg capsules (three lot codes, in 60- and 120-count bottles) because mold contamination was detected in raw material lots used in the finished product. The record showed the recall as ongoing in December 2026.",
+        "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Quten%22&limit=50",
+        "sourceName": "FDA recall record"
+      },
+      {
+        "text": "In November 2020 the FDA sent Quten Research Institute a warning letter stating that claims on qunol.com about blood pressure and arthritis caused Qunol Ultra CoQ10 and Qunol Extra Strength Turmeric to be classed as unapproved new drugs and misbranded.",
+        "source": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/quten-research-institute-llc-610021-11052020",
+        "sourceName": "FDA warning letter"
+      },
+      {
+        "text": "A class action filed in June 2026 in federal court in New Jersey (Rivers v. Sanofi-Aventis U.S. LLC) alleges that Qunol Liquid CoQ10 is falsely advertised as having superior absorption; no outcome has been reported. The complaint cites a 2013 class settlement order (Bruno v. Quten Research Institute) that barred Quten for ten years from advertising Qunol as providing six times the absorption of competing products.",
+        "source": "https://www.classaction.org/media/qunol-coq10-complaint.pdf",
+        "sourceName": "Court complaint (via ClassAction.org)"
+      },
+      {
+        "text": "A proposed class action filed in May 2024 (Swetala v. Quten Research Institute) alleged that some Qunol magnesium, turmeric, CoQ10 and fish oil products need two or more units to deliver the dose shown on the front label. The court granted in part and denied in part Quten's motion to dismiss in March 2025, and the case was closed in December 2025 after a joint stipulation of dismissal.",
+        "source": "https://www.pacermonitor.com/public/case/53704012/Swetala_v_Quten_Research_Institute,_LLC",
+        "sourceName": "PacerMonitor court docket"
+      }
+    ],
+    "logo": "qunol.png",
+    "reviewed": "2026-12-12"
+  },
+  {
+    "slug": "maryruths",
+    "name": "MaryRuth's",
+    "aliases": [
+      "MaryRuth Organics",
+      "Mary Ruth's",
+      "MaryRuth's Organics"
+    ],
+    "founded": 2014,
+    "founder": "MaryRuth Ghiyam, with her mother Colleen",
+    "headquarters": "Los Angeles, California",
+    "owner": "Privately held; founder MaryRuth Ghiyam and her family bought back most of an outside investor's stake in 2024",
+    "history": "MaryRuth's, also sold as MaryRuth Organics, was founded in 2014 by nutrition consultant MaryRuth Ghiyam with her mother, Colleen. Ghiyam says her first products were a raspberry-flavoured liquid morning multivitamin and a liquid night-time multimineral. The Los Angeles-based company took an investment from the private equity firm Butterfly in August 2021. In 2023 Reuters reported the company was exploring a sale. In August 2024 trade press reported that Butterfly had sold most of its stake back to Ghiyam and her family.",
+    "positives": [
+      {
+        "text": "The company states that it became a Certified B Corporation in summer 2023 with an overall B Impact score of 81.6.",
+        "source": "https://www.maryruthorganics.com/blogs/press-and-news/maryruths-b-corp-certified",
+        "sourceName": "MaryRuth's"
+      },
+      {
+        "text": "The company states it has been a Clean Label Project-certified brand since 2024 and that more than 250 of its products have been tested and screened for over 200 contaminants, including heavy metals, pesticides and plasticisers, with random annual retesting.",
+        "source": "https://www.maryruthorganics.com/blogs/press-and-news/maryruths-clean-label-project-certified",
+        "sourceName": "MaryRuth's"
+      }
+    ],
+    "negatives": [
+      {
+        "text": "FDA records list one recall by Mary Ruth Organics: a voluntary Class I recall started in October 2021 of two lots (25,673 units) of MaryRuth's Organic Infants Liquid Probiotic, distributed nationwide, after internal testing found Pseudomonas aeruginosa in the product. The recall was terminated in February 2022.",
+        "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Mary+Ruth%22&limit=50",
+        "sourceName": "FDA recall record"
+      },
+      {
+        "text": "In its October 2021 recall announcement the company said the infant probiotic had been sold through Target, Amazon and its own website, and that it had received one report of temporary diarrhoea in an older infant, which it did not believe was related to the microorganism.",
+        "source": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/out-abundance-caution-maryruths-announces-voluntary-recall-two-lots-its-liquid-probiotic-infants",
+        "sourceName": "FDA (company announcement)"
+      }
+    ],
+    "logo": "maryruths.png",
+    "reviewed": "2026-12-12"
+  },
+  {
+    "slug": "natures-truth",
+    "name": "Nature's Truth",
+    "aliases": [
+      "Natures Truth",
+      "Nature's Truth LLC"
+    ],
+    "founded": 2015,
+    "founder": null,
+    "headquarters": "Bohemia, New York",
+    "owner": "Piping Rock Health Products",
+    "history": "Nature's Truth was launched in June 2015 by Piping Rock Health Products, then based in Ronkonkoma, New York, as its vitamin and supplement wholesale brand for food, drug, mass merchant and warehouse club retailers. It started with more than 100 products and was led by Scott Rudolph, chief executive of both Piping Rock and Nature's Truth LLC. Piping Rock itself was founded in 2011 by Scott Rudolph and his son Michael, whose family has been in the vitamin business since Arthur Rudolph started a supplement company in the early 1970s. Trade press describes Nature's Truth as Piping Rock's flagship retail brand. Nature's Truth, LLC now gives its address as Bohemia, New York. In 2024 Piping Rock acquired the Natural Vitality, NeoCell, Rainbow Light and Renew Life brands.",
+    "positives": [
+      {
+        "text": "Nature's Truth states that its manufacturing facilities are USDA Organic certified, kosher certified and certified under the Global Retailer and Manufacturer Alliance (GRMA) programme through NSF, and that they undergo random FDA audits.",
+        "source": "https://www.naturestruth.com/pages/quality",
+        "sourceName": "Nature's Truth"
+      },
+      {
+        "text": "Parent company Piping Rock says it manufactures its supplements in-house and has more than 150 staff working in laboratory and quality control, according to a 2025 WholeFoods Magazine profile.",
+        "source": "https://www.wholefoodsmagazine.com/articles/17598-2025-leadership-spotlight-scott-and-michael-rudolph-piping-rock",
+        "sourceName": "WholeFoods Magazine"
+      },
+      {
+        "text": "The FDA enforcement database lists no recall with Nature's Truth as the recalling firm. The one record naming a Nature's Truth product is a March 2021 Class II recall by the distributor Cardinal Health of 8 bottles of a calcium and vitamin D3 softgel, over temperature excursions during storage (searched December 2026).",
+        "source": "https://api.fda.gov/drug/enforcement.json?search=product_description:%22Nature%27s+Truth%22&limit=50",
+        "sourceName": "FDA recall record"
+      }
+    ],
+    "negatives": [
+      {
+        "text": "In November 2025 CalSafe Research Center served a California Proposition 65 notice alleging that Nature's Truth Organic Turmeric Powder exposed consumers to lead without a warning. Nature's Truth denied the allegations and settled in July 2026 for $14,000 ($1,400 civil penalty and $12,600 in fees and costs), agreeing to warning requirements.",
+        "source": "https://oag.ca.gov/prop65/60-Day-Notice-2025-04627",
+        "sourceName": "California Attorney General"
+      },
+      {
+        "text": "FDA records show one recall by parent company Piping Rock Health Products: a voluntary Class II recall started in January 2021 of 296 jars of Fitness Labs Organic Coconut Oil because the product was potentially contaminated with mould. It did not involve a Nature's Truth product.",
+        "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Piping+Rock%22&limit=50",
+        "sourceName": "FDA recall record"
+      }
+    ],
+    "logo": "natures-truth.png",
+    "reviewed": "2026-12-12"
   }
 ];

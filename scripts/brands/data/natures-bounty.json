@@ -1,0 +1,53 @@
+{
+  "name": "Nature's Bounty",
+  "aliases": [
+    "Natures Bounty",
+    "The Nature's Bounty Co.",
+    "The Bountiful Company"
+  ],
+  "founded": 1971,
+  "founder": null,
+  "headquarters": null,
+  "owner": "Nestlé Health Science (Nestlé)",
+  "history": "Nature's Bounty, Inc. was incorporated in New York in 1971. A published company history says it began as a subsidiary of Arco Pharmaceuticals, a company founded by Arthur Rudolph in 1960. The company changed its name to NBTY, Inc. in 1995. A merger completed on 1 October 2010 put all of NBTY's equity under a holding company, and the private equity firm Carlyle says it invested in the business that year. In July 2017 Carlyle announced it was selling majority control of the company, by then called The Nature's Bounty Co. and headquartered in Ronkonkoma, New York, to KKR. In August 2021 Nestlé Health Science completed its purchase of The Bountiful Company's core brands, including Nature's Bounty, under a US$5.75 billion agreement announced that April. The brand's website now calls it a Nestlé Health Science brand.",
+  "positives": [
+    {
+      "text": "ConsumerLab's public brand page lists 7 Nature's Bounty products tested, 4 of them approved for quality through its voluntary certification programme (page viewed December 2026).",
+      "source": "https://www.consumerlab.com/natures-bounty/",
+      "source_name": "ConsumerLab"
+    },
+    {
+      "text": "Nestlé Health Science states that the facilities making Nature's Bounty products have been successfully audited by the United States Pharmacopeia (USP). This is a facility audit, not the USP Verified mark on individual products.",
+      "source": "https://nestlehealthscience.com/brands/natures-bounty",
+      "source_name": "Nestlé Health Science"
+    },
+    {
+      "text": "In a September 2016 agreement with the New York Attorney General, NBTY committed to DNA barcoding of herbal ingredients, starting with at least 12 species within 12 months, and to raising its yearly on-site audits of major herbal suppliers from 12 to 24. The Attorney General recorded that it found no evidence NBTY had deviated from the testing procedures required by FDA good manufacturing practice rules.",
+      "source": "https://ag.ny.gov/sites/default/files/nbty_agreement.pdf",
+      "source_name": "New York Attorney General"
+    }
+  ],
+  "negatives": [
+    {
+      "text": "In October 2005 the FTC announced that NBTY, Inc. (formerly Nature's Bounty, Inc.) would pay a $2 million civil penalty over alleged violations of a 1995 FTC order. The FTC alleged the company lacked reliable scientific evidence for claims made for two products, Royal Tongan Limu and the Body Success PM Diet Program.",
+      "source": "https://www.ftc.gov/node/41840",
+      "source_name": "Federal Trade Commission"
+    },
+    {
+      "text": "The 1995 order settled FTC charges that Nature's Bounty, Inc. and its subsidiaries Puritan's Pride and Vitamin World made deceptive weight-loss, body-building, disease-treatment or other health claims for 26 supplements. The order required the companies to pay $250,000; the FTC noted that a consent agreement is not an admission of a law violation.",
+      "source": "https://www.ftc.gov/node/39099",
+      "source_name": "Federal Trade Commission"
+    },
+    {
+      "text": "A New York Attorney General investigation begun in 2015 used DNA barcoding on store-brand herbal supplements, including lots NBTY made for Walgreens and Walmart, and reported that it did not detect DNA of the labelled plants in most of the tested products. NBTY's position was that DNA testing of finished herbal supplements is not yet reliable; the matter ended in a September 2016 agreement.",
+      "source": "https://ag.ny.gov/sites/default/files/nbty_agreement.pdf",
+      "source_name": "New York Attorney General"
+    },
+    {
+      "text": "California Proposition 65 records show a December 2020 notice alleging lead in a Sundown valerian root product sold by The Nature's Bounty Co., settled out of court in October 2021 for $200,500. Notices in July 2021 and May 2023 alleging lead (and, in 2023, arsenic) in a ginger root supplement were settled in August 2023 by NHS U.S., LLC for $75,000.",
+      "source": "https://oag.ca.gov/prop65/60-Day-Notice-2020-03360",
+      "source_name": "California Attorney General (Proposition 65)"
+    }
+  ],
+  "reviewed": "2026-12-12"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Qunol",
+  "aliases": [
+    "Quten Research Institute",
+    "Qunol Minerals"
+  ],
+  "founded": 2006,
+  "founder": null,
+  "headquarters": "Pine Brook, New Jersey",
+  "owner": "Opella, a consumer healthcare company owned by CD&R, Sanofi and Bpifrance",
+  "history": "Sanofi's 2023 announcement says Qunol was founded in 2006, and names CoQ10 and turmeric as its main products. The brand is marketed by Quten Research Institute, LLC, which FDA records place at 10 Bloomfield Avenue in Pine Brook, New Jersey. Sanofi agreed to buy Qunol in July 2023 and completed the acquisition on 29 September 2023, placing it in its consumer healthcare business. On 30 April 2025 Sanofi closed the sale of a 50.0% controlling stake in that business, Opella, to the investment firm CD&R, keeping 48.2% itself, with Bpifrance holding 1.8%. A July 2026 press release issued from Pine Brook describes Qunol as an Opella brand.",
+  "positives": [
+    {
+      "text": "A July 2026 Qunol press release describes Qunol as an Opella brand and states that Opella is B Corp certified globally.",
+      "source": "https://www.webull.com/news/15233064698520576",
+      "source_name": "Qunol press release"
+    },
+    {
+      "text": "Qunol states on its website that it manufactures its supplements in c-GMP compliant facilities.",
+      "source": "https://www.qunol.com/pages/about-us",
+      "source_name": "Qunol"
+    }
+  ],
+  "negatives": [
+    {
+      "text": "FDA records list one recall by Quten Research Institute: a voluntary Class II recall started in December 2025 of Qunol Extra Strength Turmeric 1000 mg capsules (three lot codes, in 60- and 120-count bottles) because mold contamination was detected in raw material lots used in the finished product. The record showed the recall as ongoing in December 2026.",
+      "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Quten%22&limit=50",
+      "source_name": "FDA recall record"
+    },
+    {
+      "text": "In November 2020 the FDA sent Quten Research Institute a warning letter stating that claims on qunol.com about blood pressure and arthritis caused Qunol Ultra CoQ10 and Qunol Extra Strength Turmeric to be classed as unapproved new drugs and misbranded.",
+      "source": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/quten-research-institute-llc-610021-11052020",
+      "source_name": "FDA warning letter"
+    },
+    {
+      "text": "A class action filed in June 2026 in federal court in New Jersey (Rivers v. Sanofi-Aventis U.S. LLC) alleges that Qunol Liquid CoQ10 is falsely advertised as having superior absorption; no outcome has been reported. The complaint cites a 2013 class settlement order (Bruno v. Quten Research Institute) that barred Quten for ten years from advertising Qunol as providing six times the absorption of competing products.",
+      "source": "https://www.classaction.org/media/qunol-coq10-complaint.pdf",
+      "source_name": "Court complaint (via ClassAction.org)"
+    },
+    {
+      "text": "A proposed class action filed in May 2024 (Swetala v. Quten Research Institute) alleged that some Qunol magnesium, turmeric, CoQ10 and fish oil products need two or more units to deliver the dose shown on the front label. The court granted in part and denied in part Quten's motion to dismiss in March 2025, and the case was closed in December 2025 after a joint stipulation of dismissal.",
+      "source": "https://www.pacermonitor.com/public/case/53704012/Swetala_v_Quten_Research_Institute,_LLC",
+      "source_name": "PacerMonitor court docket"
+    }
+  ],
+  "reviewed": "2026-12-12"
+}

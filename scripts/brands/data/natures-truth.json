@@ -1,0 +1,42 @@
+{
+  "name": "Nature's Truth",
+  "aliases": [
+    "Natures Truth",
+    "Nature's Truth LLC"
+  ],
+  "founded": 2015,
+  "founder": null,
+  "headquarters": "Bohemia, New York",
+  "owner": "Piping Rock Health Products",
+  "history": "Nature's Truth was launched in June 2015 by Piping Rock Health Products, then based in Ronkonkoma, New York, as its vitamin and supplement wholesale brand for food, drug, mass merchant and warehouse club retailers. It started with more than 100 products and was led by Scott Rudolph, chief executive of both Piping Rock and Nature's Truth LLC. Piping Rock itself was founded in 2011 by Scott Rudolph and his son Michael, whose family has been in the vitamin business since Arthur Rudolph started a supplement company in the early 1970s. Trade press describes Nature's Truth as Piping Rock's flagship retail brand. Nature's Truth, LLC now gives its address as Bohemia, New York. In 2024 Piping Rock acquired the Natural Vitality, NeoCell, Rainbow Light and Renew Life brands.",
+  "positives": [
+    {
+      "text": "Nature's Truth states that its manufacturing facilities are USDA Organic certified, kosher certified and certified under the Global Retailer and Manufacturer Alliance (GRMA) programme through NSF, and that they undergo random FDA audits.",
+      "source": "https://www.naturestruth.com/pages/quality",
+      "source_name": "Nature's Truth"
+    },
+    {
+      "text": "Parent company Piping Rock says it manufactures its supplements in-house and has more than 150 staff working in laboratory and quality control, according to a 2025 WholeFoods Magazine profile.",
+      "source": "https://www.wholefoodsmagazine.com/articles/17598-2025-leadership-spotlight-scott-and-michael-rudolph-piping-rock",
+      "source_name": "WholeFoods Magazine"
+    },
+    {
+      "text": "The FDA enforcement database lists no recall with Nature's Truth as the recalling firm. The one record naming a Nature's Truth product is a March 2021 Class II recall by the distributor Cardinal Health of 8 bottles of a calcium and vitamin D3 softgel, over temperature excursions during storage (searched December 2026).",
+      "source": "https://api.fda.gov/drug/enforcement.json?search=product_description:%22Nature%27s+Truth%22&limit=50",
+      "source_name": "FDA recall record"
+    }
+  ],
+  "negatives": [
+    {
+      "text": "In November 2025 CalSafe Research Center served a California Proposition 65 notice alleging that Nature's Truth Organic Turmeric Powder exposed consumers to lead without a warning. Nature's Truth denied the allegations and settled in July 2026 for $14,000 ($1,400 civil penalty and $12,600 in fees and costs), agreeing to warning requirements.",
+      "source": "https://oag.ca.gov/prop65/60-Day-Notice-2025-04627",
+      "source_name": "California Attorney General"
+    },
+    {
+      "text": "FDA records show one recall by parent company Piping Rock Health Products: a voluntary Class II recall started in January 2021 of 296 jars of Fitness Labs Organic Coconut Oil because the product was potentially contaminated with mould. It did not involve a Nature's Truth product.",
+      "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Piping+Rock%22&limit=50",
+      "source_name": "FDA recall record"
+    }
+  ],
+  "reviewed": "2026-12-12"
+}

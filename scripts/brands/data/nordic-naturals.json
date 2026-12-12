@@ -1,0 +1,51 @@
+{
+  "name": "Nordic Naturals",
+  "aliases": [
+    "Nordic Naturals, Inc."
+  ],
+  "founded": 1995,
+  "founder": "Joar Opheim",
+  "headquarters": "Watsonville, California",
+  "owner": null,
+  "history": "Nordic Naturals was founded in 1995 by Joar Opheim, who grew up in Arctic Norway and came to California to complete an MBA. The company is based in Watsonville, California, where its headquarters building received LEED Gold certification. In an April 2012 press release Opheim said the company had no plans to sell and would remain privately owned. In November 2012 the company announced Marine Stewardship Council Chain of Custody certification for its processing plant in Bodo, Norway, and said it offered more than 150 products in more than 35 countries. A 2014 trade report described Nordic Pharma, in Tromso, Norway, as the company's GMP-certified facility. In 2014 an NSF official said it was the first fish oil brand certified under NSF's Certified for Sport programme.",
+  "positives": [
+    {
+      "text": "NSF's Certified for Sport directory lists Nordic Naturals products, including Ultimate Omega-D3 Sport, Ultimate Omega 2X Sport and Nordic CoQ10 Ubiquinol Sport (listing viewed December 2026).",
+      "source": "https://www.nsfsport.com/certified-products/search-results.php?brand=Nordic+Naturals",
+      "source_name": "NSF Certified for Sport"
+    },
+    {
+      "text": "In August 2014 an NSF International official said Nordic Naturals was the first fish oil brand worldwide to be certified under NSF's Certified for Sport programme, which tests for banned substances and checks label contents.",
+      "source": "https://www.newhope.com/vitamins-and-supplements/first-omega-3-liquid-certified-for-sport",
+      "source_name": "New Hope Network"
+    },
+    {
+      "text": "In November 2012 Nordic Naturals announced that its processing plant in Bodo, Norway, had received Marine Stewardship Council Chain of Custody certification, a traceability programme.",
+      "source": "https://www.prnewswire.com/news-releases/marine-stewardship-council-certifies-nordic-naturals-processing-plant-179133461.html",
+      "source_name": "Nordic Naturals press release (PR Newswire)"
+    }
+  ],
+  "negatives": [
+    {
+      "text": "FDA records list a voluntary Class II recall started by Nordic Naturals, Inc. in February 2024 of 5,564 bottles of Baby's Vitamin D3 liquid (lot 234909) for elevated levels of vitamin D3. The recall was terminated in June 2024.",
+      "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Nordic+Naturals%22&limit=50",
+      "source_name": "FDA recall record"
+    },
+    {
+      "text": "FDA records list a voluntary Class III recall started by Nordic Naturals, Inc. in May 2025 of 1,164 bottles of Zero Sugar Kids Multivitamin gummies because the product was mislabeled. The recall was terminated in March 2026.",
+      "source": "https://api.fda.gov/food/enforcement.json?search=recalling_firm:%22Nordic+Naturals%22&limit=50",
+      "source_name": "FDA recall record"
+    },
+    {
+      "text": "In June 2025 a federal judge in the Northern District of California mostly denied Nordic Naturals' motion to dismiss a proposed class action alleging that its fish oil supplements are deceptively labelled as supporting heart health. False advertising, express warranty and misrepresentation claims were allowed to proceed, and some other claims were dismissed.",
+      "source": "https://news.bloomberglaw.com/litigation/nordic-naturals-must-face-most-heart-health-fish-oil-claims",
+      "source_name": "Bloomberg Law"
+    },
+    {
+      "text": "A proposed class action filed in June 2022 (Gabrielian v. Nordic Naturals, Inc.) alleged that Ultimate Omega 2X contains 2,150 mg of omega-3s per serving rather than the 2,560 mg implied by the \"2X\" claim. The source reports no ruling or settlement.",
+      "source": "https://www.classaction.org/news/ultimate-omega-2x-fish-oil-contains-less-omega-3s-than-advertised-class-action-alleges",
+      "source_name": "ClassAction.org"
+    }
+  ],
+  "reviewed": "2026-12-12"
+}
