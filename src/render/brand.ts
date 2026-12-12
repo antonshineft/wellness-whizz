@@ -96,6 +96,14 @@ function picksBlock(env: LinkEnv, b: BrandProfile, picks: BrandPick[]): string {
 }
 
 
+interface BrandQuestion {
+  q: string;
+  /** The whole answer, for the structured data. */
+  a: string;
+  /** The same answer sentence by sentence. */
+  parts: string[];
+}
+
 /** One plain sentence on how the brand's picks sit against the reference ranges, or '' when too few are rated. */
 function doseSentence(b: BrandProfile, r: DoseRecord): string {
   if (r.rated < 3) return '';
@@ -107,32 +115,33 @@ function doseSentence(b: BrandProfile, r: DoseRecord): string {
  * The questions people type about a brand, answered only from the sourced profile and the site's own dose data.
  * Nothing here is an opinion: where the profile has no point, the answer says so.
  */
-function brandQuestions(b: BrandProfile, r: DoseRecord, recalls?: BrandPageData['recalls']): { q: string; a: string }[] {
+function brandQuestions(b: BrandProfile, r: DoseRecord, recalls?: BrandPageData['recalls']): BrandQuestion[] {
   const fda = !recalls || !recalls.tracked || !recalls.checked
     ? ''
     : recalls.events.length
       ? ` The FDA's enforcement reports list ${recalls.events.length} ${recalls.events.length === 1 ? 'recall' : 'recalls'} under the company's name, the latest reported on ${longDate(recalls.events[0].date)} (${statusWords(recalls.events[0].status).toLowerCase()}).`
       : ` The FDA's enforcement reports list no recall under the company's name as of ${longDate(recalls.checked)}.`;
   const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
-  const out: { q: string; a: string }[] = [];
+  const out: BrandQuestion[] = [];
+  const add = (q: string, parts: string[]) => {
+    const kept = parts.map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    out.push({ q, a: kept.join(' '), parts: kept });
+  };
   const plus = b.positives.length ? `we could confirm ${n(b.positives.length, 'point', 'points')} in its favour from independent sources` : 'we found no point in its favour that an independent source confirms';
   const minus = b.negatives.length ? `${n(b.negatives.length, 'thing', 'things')} worth knowing before you buy` : 'no FDA warning letter, recall or settled lawsuit in our search';
-  out.push({
-    q: `Is ${b.name} a good brand?`,
-    a: `We do not score brands, so here is the record: ${plus}, and ${minus}. ${doseSentence(b, r)} Each point on this page links to the source it rests on.`.replace(/\s+/g, ' ').trim(),
-  });
+  add(`Is ${b.name} a good brand?`, [`We do not score brands, so here is the record: ${plus}, and ${minus}.`, doseSentence(b, r), 'Each point on this page links to the source it rests on.']);
   if (b.owner || b.founder || b.founded) {
     const parts = [b.owner ? `${b.name} is owned by ${b.owner}.` : '', b.founded ? `It was founded in ${b.founded}${b.founder ? ` by ${b.founder}` : ''}.` : b.founder ? `It was founded by ${b.founder}.` : '', b.headquarters ? `Its headquarters are in ${b.headquarters}.` : ''];
-    out.push({ q: `Who owns ${b.name} and where is it based?`, a: parts.filter(Boolean).join(' ') });
+    add(`Who owns ${b.name} and where is it based?`, parts);
   }
   const tested = b.positives.filter((p) => /third[- ]party|independent(ly)? (lab|test)|\bNSF\b|\bUSP\b|\bGMP\b|certif|ConsumerLab|Informed/i.test(p.text));
-  if (tested.length) out.push({ q: `Is ${b.name} tested or certified by anyone independent?`, a: tested.map((p) => `${p.text} (source: ${p.sourceName})`).join(' ') });
-  out.push({
-    q: `Has ${b.name} had recalls, FDA warnings or lawsuits?`,
-    a: (b.negatives.length
-      ? b.negatives.map((p) => `${p.text} (source: ${p.sourceName})`).join(' ')
-      : 'Our search found no FDA warning letter, recall or settled lawsuit against the brand. That is not proof there has never been one.') + fda,
-  });
+  if (tested.length) add(`Is ${b.name} tested or certified by anyone independent?`, tested.flatMap((p) => [p.text, `(source: ${p.sourceName})`]));
+  add(`Has ${b.name} had recalls, FDA warnings or lawsuits?`, [
+    ...(b.negatives.length
+      ? b.negatives.flatMap((p) => [p.text, `(source: ${p.sourceName})`])
+      : ['Our search found no FDA warning letter, recall or settled lawsuit against the brand. That is not proof there has never been one.']),
+    fda,
+  ]);
   return out;
 }
 
@@ -172,11 +181,16 @@ function recallsBlock(b: BrandProfile, r: BrandPageData['recalls']): string {
       </section>`;
 }
 
-function questionsBlock(qs: { q: string; a: string }[]): string {
+/** The sentences of an answer as separate spans, so the Spanish layer (src/i18n.ts) can translate each on its own. */
+function answer(x: BrandQuestion): string {
+  return x.parts.map((s) => `<span>${escapeHtml(s)}</span>`).join(' ');
+}
+
+function questionsBlock(qs: BrandQuestion[]): string {
   return `
       <section class="ww-brand-block ww-faq ww-brand-faq">
         <h2>Common questions</h2>
-        ${qs.map((x) => `<details><summary>${escapeHtml(x.q)}</summary><p>${escapeHtml(x.a)}</p></details>`).join('\n        ')}
+        ${qs.map((x) => `<details><summary>${escapeHtml(x.q)}</summary><p>${answer(x)}</p></details>`).join('\n        ')}
       </section>`;
 }
 
@@ -199,7 +213,7 @@ export function renderBrandPage(env: LinkEnv, d: BrandPageData): string {
   const body = `
       <section class="ww-brand-block ww-brand-short">
         <h2>Is ${escapeHtml(b.name)} a good brand?</h2>
-        <p>${escapeHtml(qs[0].a)}</p>
+        <p>${answer(qs[0])}</p>
       </section>
       <dl class="ww-brand-facts">
         ${fact('Founded', b.founded)}${fact('Founder', b.founder)}${fact('Headquarters', b.headquarters)}${fact('Owner', b.owner)}

@@ -93,7 +93,7 @@ export function normalizeKey(text: string): string {
 }
 
 /** The dictionary translation of a string, or null when there is none. */
-export function translateString(text: string, lang: Lang): string | null {
+export function translateString(text: string, lang: Lang, depth = 0): string | null {
   if (lang === 'en') return null;
   const key = normalizeKey(text);
   if (!key) return null;
@@ -103,7 +103,11 @@ export function translateString(text: string, lang: Lang): string | null {
     const m = p.re.exec(key);
     if (m) {
       let i = 0;
-      return p.out.replace(/\{[nx]\}/g, () => m[++i] ?? '');
+      // A captured piece that has its own entry (a date, an owner's name with a description) is translated too.
+      return p.out.replace(/\{[nx]\}/g, (slot) => {
+        const piece = m[++i] ?? '';
+        return slot === '{x}' && depth < 2 ? (translateString(piece, lang, depth + 1) ?? piece) : piece;
+      });
     }
   }
   return null;
