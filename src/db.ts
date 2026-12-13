@@ -513,7 +513,7 @@ export async function exportSupplements(db: D1Database): Promise<Supplement[]> {
 
 // ---------- events (measurement) ----------
 
-export type EventType = 'home_view' | 'quiz_view' | 'quiz_start' | 'result_view' | 'supplement_view' | 'page_view' | 'outbound_click' | 'subscribe' | 'share';
+export type EventType = 'home_view' | 'quiz_view' | 'quiz_start' | 'result_view' | 'supplement_view' | 'page_view' | 'outbound_click' | 'subscribe' | 'share' | 'visit';
 /**
  * An address that fires more than this many events in one day is a crawler with a browser-like user agent (the ones
  * that say what they are never get in: src/index.ts isBot), so the statistics leave every event of such an address out.
@@ -523,7 +523,7 @@ const CRAWLER_IPS = `SELECT DISTINCT ip_hash FROM events WHERE ts >= datetime('n
 /** WHERE fragment: the event comes from a visitor, not from one of those addresses. */
 const HUMAN = `(ip_hash IS NULL OR ip_hash NOT IN (${CRAWLER_IPS}))`;
 
-export const EVENT_TYPES: readonly EventType[] = ['home_view', 'quiz_view', 'quiz_start', 'result_view', 'supplement_view', 'page_view', 'outbound_click', 'subscribe', 'share'];
+export const EVENT_TYPES: readonly EventType[] = ['home_view', 'quiz_view', 'quiz_start', 'result_view', 'supplement_view', 'page_view', 'outbound_click', 'subscribe', 'share', 'visit'];
 
 export interface EventInput {
   type: EventType;
@@ -550,13 +550,26 @@ export interface Stats {
   top_supplements_30_days: { slug: string; clicks: number }[];
   top_products_30_days: { slug: string; product: string; clicks: number }[];
   referrers_30_days: { referrer: string; views: number }[];
+  /**
+   * People, not page loads: a 'visit' event is sent by the page's own script only after the browser has shown the page
+   * for a few seconds or the reader has scrolled or tapped (public/js/site.js), which crawlers that only fetch the HTML
+   * never do. `visitors` counts distinct addresses, `pages` the pages they opened. Recorded since 13 December 2026.
+   */
+  people: { last_7_days: { visitors: number; pages: number }; last_30_days: { visitors: number; pages: number } };
   /** What the crawler rule above left out of the last 30 days. */
   crawlers_excluded: { addresses: number; events_30_days: number };
 }
 
 /** Funnel numbers for the last 7 and 30 days (events from crawler addresses left out). */
 export async function statsSummary(db: D1Database): Promise<Stats> {
-  const [byType, quizzes, topSupplements, topProducts, referrers, crawlers] = await Promise.all([
+  const [people, byType, quizzes, topSupplements, topProducts, referrers, crawlers] = await Promise.all([
+    db
+      .prepare(
+        `SELECT COUNT(DISTINCT CASE WHEN ts >= datetime('now', '-7 days') THEN ip_hash END) AS v7, SUM(ts >= datetime('now', '-7 days')) AS p7,
+                COUNT(DISTINCT ip_hash) AS v30, COUNT(*) AS p30
+         FROM events WHERE type = 'visit' AND ts >= datetime('now', '-30 days') AND ${HUMAN}`,
+      )
+      .first<{ v7: number; p7: number; v30: number; p30: number }>(),
     db
       .prepare(
         `SELECT type, SUM(ts >= datetime('now', '-7 days')) AS d7, COUNT(*) AS d30
@@ -601,6 +614,10 @@ export async function statsSummary(db: D1Database): Promise<Stats> {
   return {
     generated_at: new Date().toISOString(),
     funnel,
+    people: {
+      last_7_days: { visitors: Number(people?.v7 ?? 0), pages: Number(people?.p7 ?? 0) },
+      last_30_days: { visitors: Number(people?.v30 ?? 0), pages: Number(people?.p30 ?? 0) },
+    },
     quizzes: {
       last_7_days: Number(quizzes?.d7 ?? 0),
       last_30_days: Number(quizzes?.d30 ?? 0),
@@ -619,6 +636,8 @@ export interface WeeklyNumbers {
   from: string;
   to: string;
   events: Record<EventType, { this_week: number; last_week: number }>;
+  /** Distinct addresses whose browser confirmed a visit (see Stats.people). */
+  visitors: { this_week: number; last_week: number };
   quizzes: { this_week: number; last_week: number; completed_this_week: number; failed_this_week: number };
   subscribers: { this_week: number; last_week: number; total: number };
   top_clicked: { slug: string; name: string; clicks: number }[];
@@ -639,7 +658,14 @@ function readableRef(ref: string): string {
 
 /** The last seven days against the seven before them (the Monday report email, src/report.ts). */
 export async function weeklyNumbers(db: D1Database): Promise<WeeklyNumbers> {
-  const [byType, quizzes, subs, topClicked, topProducts, topViewed, referrers, social, research] = await Promise.all([
+  const [visitors, byType, quizzes, subs, topClicked, topProducts, topViewed, referrers, social, research] = await Promise.all([
+    db
+      .prepare(
+        `SELECT COUNT(DISTINCT CASE WHEN ts >= datetime('now', '-7 days') THEN ip_hash END) AS w1,
+                COUNT(DISTINCT CASE WHEN ts < datetime('now', '-7 days') THEN ip_hash END) AS w0
+         FROM events WHERE type = 'visit' AND ts >= datetime('now', '-14 days') AND ${HUMAN}`,
+      )
+      .first<{ w1: number; w0: number }>(),
     db
       .prepare(
         `SELECT type, SUM(ts >= datetime('now', '-7 days')) AS w1, SUM(ts < datetime('now', '-7 days')) AS w0
@@ -711,6 +737,7 @@ export async function weeklyNumbers(db: D1Database): Promise<WeeklyNumbers> {
     from: new Date(to.getTime() - 7 * day).toISOString().slice(0, 10),
     to: to.toISOString().slice(0, 10),
     events,
+    visitors: { this_week: Number(visitors?.w1 ?? 0), last_week: Number(visitors?.w0 ?? 0) },
     quizzes: {
       this_week: Number(quizzes?.w1 ?? 0),
       last_week: Number(quizzes?.w0 ?? 0),

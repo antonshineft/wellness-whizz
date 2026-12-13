@@ -21,6 +21,32 @@
     } catch (err) { /* measurement must never break the page */ }
   };
 
+  // A visit by a person: reported once per page, after the page has been on screen for a few seconds or the reader has
+  // scrolled, tapped or typed. Crawlers that only fetch the HTML never get here, and automated browsers say so.
+  (function () {
+    if (navigator.webdriver) return;
+    var sent = false;
+    var timer = null;
+    var signals = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+    var send = function () {
+      if (sent) return;
+      sent = true;
+      if (timer) clearTimeout(timer);
+      for (var i = 0; i < signals.length; i++) window.removeEventListener(signals[i], send, true);
+      window.wwTrack({ type: 'visit', page: window.location.pathname });
+    };
+    var arm = function () {
+      if (sent || timer || document.visibilityState !== 'visible') return;
+      timer = setTimeout(send, 4000);
+    };
+    for (var i = 0; i < signals.length; i++) window.addEventListener(signals[i], send, { capture: true, passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') arm();
+      else if (timer) { clearTimeout(timer); timer = null; }
+    });
+    arm();
+  })();
+
   // Email capture boxes (results page, blog): POST to /api/subscribe and show the outcome inline.
   document.addEventListener('submit', function (event) {
     var form = event.target;

@@ -28,6 +28,8 @@ function change(now: number, before: number): string {
 function lines(n: WeeklyNumbers): Line[] {
   const ev = (type: keyof WeeklyNumbers['events'], label: string): Line => ({ label, now: n.events[type].this_week, before: n.events[type].last_week });
   return [
+    { label: 'People on the site (browser confirmed)', now: n.visitors.this_week, before: n.visitors.last_week },
+    ev('visit', 'Pages those people opened'),
     ev('home_view', 'Home page visits'),
     ev('quiz_view', 'Quiz page visits'),
     ev('quiz_start', 'Quiz: first answer tapped'),
