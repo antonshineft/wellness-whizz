@@ -5,7 +5,7 @@ const post: BlogPost = {
   title: 'Zinc Picolinate vs Zinc Gluconate (and Citrate): Absorption, Dose, and Taking Zinc With Magnesium',
   seoTitle: 'Zinc Picolinate vs Zinc Gluconate: Which Is Better?',
   description:
-    'Zinc picolinate, gluconate or citrate? What absorption studies show, how to read elemental zinc, safe doses, and whether zinc and magnesium go together.',
+    'Zinc picolinate vs zinc gluconate: little real difference. Gluconate and citrate absorb at about 61 percent; picolinate rests on one small 1987 study.',
   excerpt:
     'Picolinate is marketed as the best-absorbed zinc, but the evidence behind that is one small 1987 study. Here is how the main forms really compare, how much to take, and whether zinc and magnesium belong together.',
   date: '2026-10-04',
@@ -15,6 +15,8 @@ const post: BlogPost = {
   heroSupplement: 'zinc-fe1df',
   shop: ['zinc-fe1df', 'zinc-citrate-87bd8', 'zma-zinc-magnesium-aspartate-336bd'],
   html: `
+<p><strong>The short answer:</strong> zinc picolinate is probably not much better than zinc gluconate. Its reputation rests on one small 1987 study, while gluconate is the best-studied form and is absorbed at about 61 percent in isotope trials, the same as citrate. Pick the one that suits your stomach and budget, and compare the elemental zinc on the label, not the form.</p>
+
 <p>Zinc is sold in half a dozen forms, and zinc picolinate and zinc gluconate are the two you will meet most often. The question of zinc picolinate vs zinc gluconate comes up constantly, usually framed as which is the best form of zinc. The honest answer is that the differences are real but smaller than the marketing suggests. The elemental dose on the label, what you take it with, and how long you stay on it matter more than the partner molecule. This article also answers the question we are asked most about this mineral: can you take zinc and magnesium together.</p>
 
 <h2>What zinc does, and who runs low</h2>
@@ -102,6 +104,10 @@ const post: BlogPost = {
     {
       q: 'Is zinc picolinate better than zinc gluconate?',
       a: 'Probably not by much. In the zinc gluconate vs picolinate comparison, one small 1987 crossover study found picolinate raised hair, urine and red-cell zinc more than gluconate or citrate, but it has not been well replicated and no isotope absorption study has tested picolinate. Gluconate is the best-studied form and is absorbed at about 61 percent in isotope trials. Picolinate is a reasonable choice, especially if you have an absorption problem, but match the elemental dose and expect a modest difference at most.',
+    },
+    {
+      q: 'What is the difference between zinc and zinc picolinate?',
+      a: 'Zinc is the mineral; zinc picolinate is one of the forms it is sold in, with the zinc bound to picolinic acid. Every zinc supplement is a compound like this, such as gluconate, citrate, sulfate or oxide. Zinc picolinate is about 20 percent zinc by weight, so what counts is the elemental zinc stated on the label, not the weight of the compound.',
     },
     {
       q: 'Can you take zinc and magnesium together?',
