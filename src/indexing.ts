@@ -17,7 +17,8 @@ import type { BlogPost } from './blog/types';
 import { localizePath, type Lang } from './i18n';
 import { translatedRefs } from './translate';
 import { getMeta, setMeta } from './db';
-import { listResearchNotes, notePath, notesSince, pubmedUrl, type ResearchNote } from './research';
+import { listResearchNotes, notePath, pubmedUrl, type ResearchNote } from './research';
+import { hiddenFromSearch } from './hidden';
 
 export interface IndexingEnv {
   DB: D1Database;
@@ -151,7 +152,8 @@ export async function sitemapEntries(db: D1Database, curatedOnly: boolean, langs
     const english = entries.filter((e) => !/^\/es(\/|$)/.test(e.loc));
     for (const e of english) if (translated(e.loc)) entries.push({ ...e, loc: localizePath(e.loc, lang), priority: e.priority === '1.0' ? '0.9' : e.priority });
   }
-  return entries;
+  // Pages kept out of search engines (src/hidden.ts) are not offered to them either.
+  return entries.filter((e) => !hiddenFromSearch(e.loc));
 }
 
 export function renderSitemap(site: string, entries: SitemapEntry[]): string {
@@ -341,7 +343,6 @@ export async function indexSync(env: IndexingEnv, opts: IndexSyncOptions = {}): 
     }
     if (noteCount !== state.notes) {
       paths.add('/research');
-      for (const n of await notesSince(db, state.since)) paths.add(notePath(n));
       feedChanged = true;
     }
   }

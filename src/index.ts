@@ -49,6 +49,7 @@ import { weeklyReportEmail } from './report';
 import { fileKnownNotes, searchPubmedRelevant, fileNote, getResearchNote, listResearchNotes, notePath, notesForSupplement, pruneAbstractlessNotes, pubmedUrl, repairNotes, researchBatch, type NoteOverrides } from './research';
 import { feedXml, indexSync, renderSitemap, sitemapEntries } from './indexing';
 import { renderResearchNote, renderResearchPage } from './render/research';
+import { hiddenFromSearch } from './hidden';
 import { renderSupplementsIndex } from './render/supplements-index';
 import { buildQueue, discoveriesDigest, enqueue, listSocialPosts, postDue, postingPlan, sendState, sendWeeklyNow, setSocialStatus, siteOrigin, weeklyDigest } from './social/content';
 import { uploadVideo, videoUploadCheck, xEnabled } from './social/x';
@@ -296,8 +297,12 @@ async function sendPage(c: Context<AppContext>, body: string | Response, lang: L
   // The footer's directory badge wall (src/badges.ts), on the homepage only: the directories check the homepage, and a
   // block of outbound links on every page would read as a sitewide link exchange. Elsewhere the container is removed.
   const res = withBadgeWall(page, enPath === '/' ? await badgeWallHtml(c.env, (job) => c.executionCtx.waitUntil(job)) : '');
-  if (lang === 'en' && !alternates) return res;
-  return localizeResponse(res, lang, { origin: new URL(c.req.url).origin, path: enPath, alternates });
+  const out = lang === 'en' && !alternates ? res : await localizeResponse(res, lang, { origin: new URL(c.req.url).origin, path: enPath, alternates });
+  // Pages the owner keeps out of search engines (src/hidden.ts): visitors still get them, crawlers are told not to index.
+  if (!hiddenFromSearch(localizePath(enPath, lang))) return out;
+  const hidden = new Response(out.body, out);
+  hidden.headers.set('x-robots-tag', 'noindex');
+  return hidden;
 }
 
 async function localizeResultItems(db: D1Database, lang: Lang, items: ResultItem[]): Promise<ResultItem[]> {
