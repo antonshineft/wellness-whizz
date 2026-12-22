@@ -23,6 +23,8 @@ export interface BacklinkEnv extends ClaudeEnv, EmailEnv {
   CANONICAL_HOST?: string;
   DEV_FAKE_AI?: string;
   /** Pitches sent per day (default 10); "0" pauses sending. */
+  /** Master switch. Anything but "true" stops the outreach entirely: no discovery, contact lookups, drafts, sends or follow-ups. */
+  OUTREACH_ENABLED?: string;
   OUTREACH_PER_DAY?: string;
   /** "true" sends drafts without waiting for approval on the admin page. */
   OUTREACH_AUTOSEND?: string;
@@ -87,6 +89,9 @@ export const ASSETS: { path: string; label: string; pitch: string }[] = [
 ];
 
 const BLOCKED = /(^|\.)(amazon|reddit|wikipedia|youtube|facebook|instagram|tiktok|twitter|x|linkedin|pinterest|quora|medium|substack|google|apple|microsoft|iherb|walmart|ebay|etsy|webmd|healthline|mayoclinic|nih|gov|edu|examine)\.(com|org|net|co|io|gov|edu|es)$/i;
+
+/** False once the owner stops the outreach (OUTREACH_ENABLED is not "true"): every step below then does nothing. */
+export const outreachEnabled = (env: BacklinkEnv): boolean => env.OUTREACH_ENABLED === 'true';
 
 export function domainOf(url: string): string {
   try {
@@ -230,6 +235,7 @@ export async function findContact(env: BacklinkEnv, p: Prospect): Promise<{ emai
 }
 
 export async function findContacts(env: BacklinkEnv, limit = 8): Promise<number> {
+  if (!outreachEnabled(env)) return 0;
   const rows = (await env.DB.prepare("SELECT * FROM link_prospects WHERE status = 'new' AND contact_email = '' ORDER BY score DESC, id LIMIT ?").bind(limit).all<Prospect>()).results;
   let found = 0;
   for (const p of rows) {
@@ -298,6 +304,7 @@ Sender first name: ${name}. Write the email.`;
 }
 
 export async function draftPending(env: BacklinkEnv, limit = 8): Promise<number> {
+  if (!outreachEnabled(env)) return 0;
   const rows = (await env.DB.prepare("SELECT * FROM link_prospects WHERE status = 'new' AND contact_email != '' ORDER BY score DESC, id LIMIT ?").bind(limit).all<Prospect>()).results;
   let n = 0;
   for (const p of rows) {
@@ -333,6 +340,7 @@ function textToHtml(text: string): string {
 
 /** Send approved drafts (or every draft when OUTREACH_AUTOSEND=true), within the daily cap. */
 export async function sendApproved(env: BacklinkEnv, limit = 50): Promise<{ sent: number; skipped: string }> {
+  if (!outreachEnabled(env)) return { sent: 0, skipped: 'outreach is stopped (OUTREACH_ENABLED)' };
   if (!emailEnabled(env)) return { sent: 0, skipped: 'email is not configured' };
   const cap = perDay(env);
   const room = Math.min(limit, cap - (await sentToday(env)));
@@ -354,7 +362,7 @@ export async function sendApproved(env: BacklinkEnv, limit = 50): Promise<{ sent
 }
 
 export async function sendFollowUps(env: BacklinkEnv, limit = 50): Promise<number> {
-  if (!emailEnabled(env)) return 0;
+  if (!outreachEnabled(env) || !emailEnabled(env)) return 0;
   const room = Math.min(limit, perDay(env) - (await sentToday(env)));
   if (room <= 0) return 0;
   const name = (env.OUTREACH_SIGNATURE ?? '').trim() || 'Anton';
@@ -454,6 +462,7 @@ async function daySummary(env: BacklinkEnv): Promise<Pick<OutreachSummary, 'cont
  * Returns a short note of what it did, or null when there was nothing to do.
  */
 export async function outreachStep(env: BacklinkEnv): Promise<string | null> {
+  if (!outreachEnabled(env)) return null;
   const count = async (sql: string) => (await env.DB.prepare(sql).first<{ n: number }>())?.n ?? 0;
   if (await count("SELECT COUNT(*) AS n FROM link_prospects WHERE status = 'new' AND contact_email = ''")) return `contacts: ${await findContacts(env, 2)} of 2 found`;
   if (await count("SELECT COUNT(*) AS n FROM link_prospects WHERE status = 'new' AND contact_email != ''")) return `drafted ${await draftPending(env, 2)}`;
@@ -474,7 +483,7 @@ export async function outreachStep(env: BacklinkEnv): Promise<string | null> {
 export async function dailyOutreach(env: BacklinkEnv, opts: { discover?: boolean; work?: boolean } = {}): Promise<OutreachSummary> {
   const errors: string[] = [];
   let discovered: OutreachSummary['discovered'] = null;
-  if (opts.discover !== false) {
+  if (opts.discover !== false && outreachEnabled(env)) {
     try { discovered = await discoverProspects(env); } catch (err) { errors.push(`discover: ${String(err).slice(0, 200)}`); }
   }
   let skipped = '';
@@ -560,7 +569,7 @@ export async function addProspect(env: BacklinkEnv, url: string, kind: ProspectK
 }
 
 export async function outreachDigest(env: BacklinkEnv, s: OutreachSummary): Promise<void> {
-  if (!emailEnabled(env)) return;
+  if (!outreachEnabled(env) || !emailEnabled(env)) return;
   const to = (env.DIGEST_TO ?? '').trim() || alertRecipient(env);
   if (!to) return;
   // The owner's directory sheet (src/sheet.ts) is part of the same picture; a listing going live is worth a mail on its own.

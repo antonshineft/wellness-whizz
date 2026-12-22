@@ -147,6 +147,7 @@ export interface Bindings {
   /** Zernio (src/zernio.ts): posts to TikTok, Instagram and others through Zernio's connected accounts. */
   ZERNIO_API_KEY?: string;
   /** Backlink outreach (src/backlinks.ts): pitches per day (default 10, 0 pauses), "true" sends without approval, signature name. */
+  OUTREACH_ENABLED?: string;
   OUTREACH_PER_DAY?: string;
   OUTREACH_AUTOSEND?: string;
   OUTREACH_SIGNATURE?: string;
@@ -2689,7 +2690,8 @@ app.post('/api/admin/backlinks/run', async (c) => {
   const step = c.req.query('step') ?? 'all';
   let result: unknown;
   try {
-    if (step === 'discover') result = await discoverProspects(c.env, c.req.query('theme') ? Number(c.req.query('theme')) : undefined);
+    if (c.env.OUTREACH_ENABLED !== 'true' && step !== 'wins') result = { stopped: 'outreach is stopped (OUTREACH_ENABLED)' };
+    else if (step === 'discover') result = await discoverProspects(c.env, c.req.query('theme') ? Number(c.req.query('theme')) : undefined);
     else if (step === 'contacts') result = { contacts: await findContacts(c.env, 12) };
     else if (step === 'draft') result = { drafted: await draftPending(c.env, 10) };
     else if (step === 'send') result = await sendApproved(c.env);

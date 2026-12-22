@@ -44,9 +44,11 @@
     // Pause between Reddit feed reads in the digest (default 12000); 6 s keeps 20 threads inside a few minutes.
     "REDDIT_FETCH_GAP_MS": "6000",
     "ARTICLES_PER_WEEK": "2",
-    // Backlink outreach (src/backlinks.ts): drafted pitches go out from the daily run, up to OUTREACH_PER_DAY a day.
-    "OUTREACH_AUTOSEND": "true",
-    "OUTREACH_PER_DAY": "10",
+    // Backlink outreach (src/backlinks.ts). The owner stopped it entirely on 22 Dec 2026: with OUTREACH_ENABLED off
+    // nothing is discovered, looked up, drafted, sent or followed up, whatever the other settings say.
+    "OUTREACH_ENABLED": "false",
+    "OUTREACH_AUTOSEND": "false",
+    "OUTREACH_PER_DAY": "0",
     // The owner's Google Sheet of directory submissions (shared "anyone with the link can view"); read daily and on demand.
     "BACKLINK_SHEET_ID": "1E27Uy2Rhp74I8NPGuZK2H9bIX6nqTdSLsB3HskPmsyg",
     // Google Search Console property read by src/gsc.ts (the key is the secret GSC_SERVICE_ACCOUNT).
