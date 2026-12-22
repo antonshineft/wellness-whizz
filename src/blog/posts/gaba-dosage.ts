@@ -113,6 +113,14 @@ const post: BlogPost = {
       a: 'Daily use for a few weeks has been studied, up to about a month in the sleep trial, without serious side effects. Long-term data are lacking. Because any effect appears the same day, using it only when you need it is a reasonable approach. Stop if you feel drowsy during the day.',
     },
     {
+      q: 'What is the best GABA dosage for sleep?',
+      a: 'The sleep trial used 300 mg a day for four weeks, and the wider studies used 100 to 300 mg. Take it 30 to 60 minutes before bed as part of your wind-down, and do not combine it with alcohol. The evidence is small and brief, so treat it as an experiment.',
+    },
+    {
+      q: 'Does GABA make you sleepy?',
+      a: 'It can. Mild drowsiness is one of the reported side effects, and in one small trial people with insomnia symptoms fell asleep faster on 300 mg a day. Try it first on a quiet day, and stop if you feel drowsy during the daytime.',
+    },
+    {
       q: 'What are the side effects of GABA?',
       a: 'Mild drowsiness, stomach upset and headache, and at higher doses tingling or flushing in the face and neck. It can add to the effect of sedatives, benzodiazepines and alcohol, and may lower blood pressure slightly. There are no data in pregnancy. Talk to a doctor or pharmacist if you take any of these medicines.',
     },
