@@ -455,7 +455,7 @@ pageRoute('/supplement/:slug', async (c, lang) => {
   const posts = lang === 'en' ? await allPosts(c.env.DB) : [];
   const named = supplement.name.toLowerCase();
   const rank = (p: { slug: string; heroSupplement: string; title: string; shop: string[] }) => (p.heroSupplement === supplement.slug ? 0 : p.title.toLowerCase().includes(named) ? 1 : p.shop.includes(supplement.slug) ? 2 : GUIDE_COVERS[p.slug]?.includes(supplement.slug) ? 3 : 9);
-  const guides = posts.map((p) => ({ p, r: rank(p) })).filter((x) => x.r < 9).sort((x, y) => x.r - y.r).slice(0, 5).map(({ p }) => ({ slug: p.slug, title: p.title }));
+  const guides = posts.map((p) => ({ p, r: rank(p) })).filter((x) => x.r < 9).sort((x, y) => x.r - y.r).slice(0, 6).map(({ p }) => ({ slug: p.slug, title: p.title }));
   const html = renderSupplementPage(localizeSupplement(supplement, translation), explore, c.env, { related, origin: new URL(c.req.url).origin, notes, dose, guides, ...(brandsVisible(c) ? { brandStrip: brandStrip(listBrands()), brandPath: (name: string) => { const b = brandFor(name); return b ? `/brand/${b.slug}` : null; } } : {}) });
   const body = pending ? new Response(html, { status: 200, headers: { ...htmlHeaders('public, max-age=60'), 'x-robots-tag': 'noindex' } }) : html;
   return sendPage(c, body, lang, `/supplement/${supplement.slug}`, 'public, max-age=300', alternates);
