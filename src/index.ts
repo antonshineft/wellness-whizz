@@ -196,6 +196,11 @@ export interface Bindings {
 }
 
 type AppContext = { Bindings: Bindings };
+/** Guides that rank a supplement in their text without selling it, so its page can still link to them (after the guides that do). */
+const GUIDE_COVERS: Record<string, string[]> = {
+  'supplements-for-brain-fog': ['creatine-ce673', 'iron-f14ff', 'lion-s-mane', 'omega-3-fatty-acids-95158'],
+};
+
 const app = new Hono<AppContext>();
 
 const AGES = ['<18', '18-25', '26-40', '41-65', '65+'];
@@ -449,7 +454,7 @@ pageRoute('/supplement/:slug', async (c, lang) => {
   // The blog's articles about this supplement (English only): the one it illustrates first, then those that sell it.
   const posts = lang === 'en' ? await allPosts(c.env.DB) : [];
   const named = supplement.name.toLowerCase();
-  const rank = (p: { heroSupplement: string; title: string; shop: string[] }) => (p.heroSupplement === supplement.slug ? 0 : p.title.toLowerCase().includes(named) ? 1 : p.shop.includes(supplement.slug) ? 2 : 9);
+  const rank = (p: { slug: string; heroSupplement: string; title: string; shop: string[] }) => (p.heroSupplement === supplement.slug ? 0 : p.title.toLowerCase().includes(named) ? 1 : p.shop.includes(supplement.slug) ? 2 : GUIDE_COVERS[p.slug]?.includes(supplement.slug) ? 3 : 9);
   const guides = posts.map((p) => ({ p, r: rank(p) })).filter((x) => x.r < 9).sort((x, y) => x.r - y.r).slice(0, 5).map(({ p }) => ({ slug: p.slug, title: p.title }));
   const html = renderSupplementPage(localizeSupplement(supplement, translation), explore, c.env, { related, origin: new URL(c.req.url).origin, notes, dose, guides, ...(brandsVisible(c) ? { brandStrip: brandStrip(listBrands()), brandPath: (name: string) => { const b = brandFor(name); return b ? `/brand/${b.slug}` : null; } } : {}) });
   const body = pending ? new Response(html, { status: 200, headers: { ...htmlHeaders('public, max-age=60'), 'x-robots-tag': 'noindex' } }) : html;
